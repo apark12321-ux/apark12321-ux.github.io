@@ -5,4 +5,4 @@ Disallow: /api/
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://apark12321-ux.github.io/sitemap.xml
+Sitemap: https://edupick-kr.vercel.app/sitemap.xml
