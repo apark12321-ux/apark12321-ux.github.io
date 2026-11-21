@@ -1,0 +1,60 @@
+(function(){
+var H=location.pathname==='/'||location.pathname==='/index.html';
+var GC=function(g){return g<=2?'#5bb318':g<=4?'#f5a000':g<=6?'#ff7a1a':g<=9?'#1e7fd0':'#2f3640'};
+var GK=function(g){return g<=6?'초'+g:g<=9?'중'+(g-6):'고1'};
+var I={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+var sv=function(k){return '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>'};
+var css='.mtab,.msheet,.mdim{display:none}'+
+'@media(max-width:760px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}.fbar{display:none!important}'+
+'.mtab{display:grid;height:calc(62px + env(safe-area-inset-bottom));box-sizing:border-box;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:2147482000;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid #e6e8eb;padding:6px 4px calc(6px + env(safe-area-inset-bottom));font-family:"Pretendard Variable",Pretendard,sans-serif}'+
+'.mtab a,.mtab button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;border:0;background:none;color:#8a9099;font-weight:600;font-size:11px;line-height:1.2;white-space:nowrap;font-family:inherit;text-decoration:none;letter-spacing:-.02em;cursor:pointer}'+
+'.mtab .on{color:#ff7a1a}.mtab .mc{margin-top:-20px}.mtab .mc span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#ff7a1a;color:#fff;box-shadow:0 8px 18px -6px rgba(255,122,26,.7)}.mtab .mc{color:#ff7a1a}'+
+'.mdim{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:2147482500}.mdim.on{display:block}'+
+'.msheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:2147482600;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.3,.8,.3,1);font-family:"Pretendard Variable",Pretendard,sans-serif}'+
+'.msheet.on{transform:none}.msheet i{display:block;width:40px;height:4px;border-radius:4px;background:#dfe2e6;margin:0 auto 14px}'+
+'.msheet h4{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.03em;color:#1f2329}.msheet p{margin:0 0 16px;font-size:13.5px;color:#8a9099;font-weight:500}'+
+'.msheet div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.msheet div a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:62px;border-radius:14px;background:#f6f7f9;text-decoration:none;font-weight:800;font-size:17px;color:var(--c)}.msheet div a small{font-size:11px;color:#9aa0a6;font-weight:600}'+
+'.totop{bottom:calc(78px + env(safe-area-inset-bottom))!important;right:auto!important;left:14px!important}#nl-badge-frame{bottom:calc(74px + env(safe-area-inset-bottom))!important}.msopen #nl-badge-frame{visibility:hidden!important}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var gs='';for(var g=1;g<=10;g++)gs+='<a href="/#g='+g+'" style="--c:'+GC(g)+'">'+GK(g)+'<small>'+(g<=6?'초등':g<=9?'중학':'고등')+'</small></a>';
+var w=document.createElement('div');
+w.innerHTML='<div class="mdim" id="mdim"></div><div class="msheet" id="msheet"><i></i><h4>학년 선택</h4><p>학년 선택 시 과목별 단원 강의로 이동</p><div>'+gs+'</div></div>'+
+'<nav class="mtab" id="mtab"><a href="/" data-k="home">'+sv('home')+'홈</a><button data-k="search">'+sv('search')+'검색</button><button class="mc" data-k="grade"><span>'+sv('cap')+'</span>학년별 강의</button><a href="/pick/mamssam/" data-k="diag">'+sv('star')+'학습 진단</a><a href="/#my" data-k="my">'+sv('user')+'내 학습</a></nav>';
+while(w.firstChild)document.body.appendChild(w.firstChild);
+var $=function(i){return document.getElementById(i)},sh=$('msheet'),dim=$('mdim'),tab=$('mtab');
+function sheet(o){sh.classList.toggle('on',o);dim.classList.toggle('on',o);document.documentElement.classList.toggle('msopen',o)}
+dim.onclick=function(){sheet(false)};sh.addEventListener('click',function(e){if(e.target.closest('a'))sheet(false)});
+tab.querySelector('[data-k=grade]').onclick=function(){sheet(!sh.classList.contains('on'))};
+function openSearch(){var nh=$('nh'),q=$('q');if(!nh||!q){location.href='/#search';return}nh.classList.add('sopen');window.scrollTo({top:0});setTimeout(function(){q.focus()},60)}
+tab.querySelector('[data-k=search]').onclick=openSearch;
+function mark(){var h=location.hash,k=location.pathname.indexOf('/pick/')===0?'diag':H?(h==='#my'?'my':/^#(g|s)=/.test(h)?'grade':/^#q=/.test(h)?'search':'home'):/^\/(lecture|unit)/.test(location.pathname)?'grade':'';
+[].forEach.call(tab.children,function(e){e.classList.toggle('on',e.dataset.k===k)})}
+mark();window.addEventListener('hashchange',function(){mark();sheet(false)});
+if(H){
+ var nut=document.querySelector('.nut');if(nut){var b=document.createElement('button');b.className='nmy msb';b.type='button';b.innerHTML=sv('search')+'<span>검색</span>';b.onclick=function(){var nh=$('nh');if(nh.classList.toggle('sopen'))setTimeout(function(){$('q').focus()},60)};nut.insertBefore(b,nut.firstChild)}
+ if(location.hash==='#search'){history.replaceState(null,'','/');openSearch()}
+ [].forEach.call(document.querySelectorAll('.smg'),function(g,i){var t=g.querySelector('.smt');if(t)t.onclick=function(){if(window.innerWidth<=760)g.classList.toggle('open')}});
+
+ (function(){var nh=$('nh'),na=$('nall'),mg=$('mega'),n1=document.querySelector('.nh1'),box=document.querySelector('.nh2>.in');if(!nh||!na||!mg)return;
+ function place(){var m=window.innerWidth<=760;if(m&&na.parentNode!==n1)n1.insertBefore(na,n1.firstChild);else if(!m&&na.parentNode===n1)box.insertBefore(na,box.firstChild)}
+ place();window.addEventListener('resize',place);
+ new MutationObserver(function(){document.documentElement.classList.toggle('mgopen',mg.classList.contains('on')&&window.innerWidth<=760)}).observe(mg,{attributes:true,attributeFilter:['class']});
+ var ly=window.scrollY;window.addEventListener('scroll',function(){if(window.innerWidth>760)return;var y=window.scrollY;if(mg.classList.contains('on')||nh.classList.contains('sopen')){nh.classList.remove('nhide');ly=y;return}
+  if(y>ly+6&&y>120)nh.classList.add('nhide');else if(y<ly-6||y<60)nh.classList.remove('nhide');ly=y},{passive:true});
+ window.addEventListener('hashchange',function(){nh.classList.remove('nhide','sopen')});
+ })();
+
+ (function(){var hg=document.querySelector('.hga'),hh=document.querySelector('.hgh');if(hh)hh.onclick=function(){hg.classList.toggle('open')};
+ [].forEach.call(document.querySelectorAll('#mega .mgc h4'),function(h){h.onclick=function(){if(window.innerWidth>760)return;var c=h.parentNode,o=c.classList.contains('open');[].forEach.call(document.querySelectorAll('#mega .mgc'),function(x){x.classList.remove('open')});if(!o)c.classList.add('open')}});
+ var room=document.getElementById('room');if(!room)return;
+ function sel(lab,links){var l=document.createElement('label'),sm=document.createElement('small'),se=document.createElement('select');sm.textContent=lab;se.setAttribute('aria-label',lab+' 선택');
+  [].forEach.call(links,function(a){var o=document.createElement('option');o.value=a.getAttribute('href');o.textContent=a.textContent;if(a.classList.contains('on'))o.selected=true;se.appendChild(o)});
+  se.onchange=function(){location.hash=se.value};l.appendChild(sm);l.appendChild(se);return l}
+ function build(){var gs=room.querySelector('.ttl .gs'),st=room.querySelector('.stab');if(!gs||!st||room.querySelector('.msel'))return;
+  var d=document.createElement('div');d.className='msel';d.appendChild(sel('학년',gs.querySelectorAll('a')));d.appendChild(sel('과목',st.querySelectorAll('a')));
+  var t=room.querySelector('.ttl');t.appendChild(d)}
+ new MutationObserver(build).observe(room,{childList:true,subtree:true});build();
+ })();
+ try{if(!JSON.parse(localStorage.getItem('pp_recent')||'[]')[0])document.documentElement.classList.add('norecent')}catch(e){}
+}
+})();

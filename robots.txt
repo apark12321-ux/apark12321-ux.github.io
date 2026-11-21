@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://apark12321-ux.github.io/sitemap.xml
