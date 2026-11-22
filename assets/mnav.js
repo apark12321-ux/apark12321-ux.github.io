@@ -25,9 +25,9 @@ var $=function(i){return document.getElementById(i)},sh=$('msheet'),dim=$('mdim'
 function sheet(o){sh.classList.toggle('on',o);dim.classList.toggle('on',o);document.documentElement.classList.toggle('msopen',o)}
 dim.onclick=function(){sheet(false)};sh.addEventListener('click',function(e){if(e.target.closest('a'))sheet(false)});
 tab.querySelector('[data-k=grade]').onclick=function(){sheet(!sh.classList.contains('on'))};
-function openSearch(){var nh=$('nh'),q=$('q');if(!nh||!q){location.href='/#search';return}nh.classList.add('sopen');window.scrollTo({top:0});setTimeout(function(){q.focus()},60)}
+function openSearch(){var nh=$('nh'),q=$('q');if(!nh||!q){try{sessionStorage.setItem('pp_s','1')}catch(e){}location.href='/';return}nh.classList.add('sopen');window.scrollTo({top:0});setTimeout(function(){q.focus()},60)}
 tab.querySelector('[data-k=search]').onclick=openSearch;
-function mark(){var h=location.hash,k=location.pathname.indexOf('/pick/')===0?'diag':H?(h==='#my'?'my':/^#(g|s)=/.test(h)?'grade':/^#q=/.test(h)?'search':'home'):/^\/(lecture|unit)/.test(location.pathname)?'grade':'';
+function mark(){var h=location.hash,k=/^\/pick\/(mamssam|ssaem)/.test(location.pathname)?'diag':location.pathname.indexOf('/pick/')===0?'':H?(h==='#my'?'my':/^#(g|s)=/.test(h)?'grade':/^#q=/.test(h)?'search':'home'):/^\/(lecture|unit)/.test(location.pathname)?'grade':'';
 [].forEach.call(tab.children,function(e){e.classList.toggle('on',e.dataset.k===k)})}
 mark();window.addEventListener('hashchange',function(){mark();sheet(false)});
 if(H){
@@ -57,4 +57,30 @@ if(H){
  })();
  try{if(!JSON.parse(localStorage.getItem('pp_recent')||'[]')[0])document.documentElement.classList.add('norecent')}catch(e){}
 }
+
+(function(){
+var P=location.pathname.replace(/\/$/,''),hd=document.querySelector('body>header .in'),D=document.documentElement;
+var c='.mmore,.msrch{display:none}@media(max-width:760px){'+
+'html,body{overflow-x:clip;max-width:100%}'+
+'.totop{right:14px!important;left:auto!important;opacity:0;pointer-events:none;transition:opacity .2s}html.mscr .totop{opacity:1;pointer-events:auto}'+
+'body>header .in{height:52px!important;padding:0 16px!important;justify-content:space-between}body>header .lg{font-size:21px!important}body>header nav{display:none!important}'+
+'.msrch{display:grid;place-items:center;width:40px;height:40px;color:#1f2329;margin-right:-8px}'+
+'.hero{padding:16px 0!important}.hero .in,main .in{padding:0 16px!important}.bc{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero h1{font-size:21px!important;margin:4px 0 6px!important}.lead{font-size:14px!important;line-height:1.55!important}.hero .btn{padding:8px 16px!important;font-size:14px;margin-top:10px!important}'+
+'body>main{padding:6px 0 30px!important}body>main h2{font-size:17.5px!important;margin:24px 0 10px!important;padding-left:10px!important;border-left-width:4px!important}body>main p,body>main li{font-size:15px!important}.box{padding:14px 16px!important}'+
+'.grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.grid li{min-width:0;margin:0!important}.grid .card{min-width:0;overflow:hidden;padding:12px 14px!important;border-radius:12px!important}.grid .card b{font-size:16px!important}.grid .card small{font-size:12px!important}.grid .card span{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px!important}'+
+'.vids{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}.vids li{display:grid;grid-template-columns:132px 1fr;align-items:center;border-radius:10px!important;margin:0!important}.vids li.play{grid-template-columns:1fr}.vids p{font-size:13.5px!important;padding:6px 10px!important}.vids p small{font-size:12px;margin-top:2px}.yt i{width:34px!important;height:34px!important;font-size:12px}.vids li.play .yt i{display:none}'+
+'.vids.mcut li:nth-child(n+7){display:none}.mmore{display:block;width:100%;margin:10px 0 0;padding:12px;border:1px solid #dfe2e6;border-radius:12px;background:#fff;font-weight:700;font-size:14.5px;font-family:inherit;color:#1f2329}'+
+'h2.macc{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0!important;padding:14px!important;border:1px solid #e6e8eb!important;border-radius:12px;background:#fff;font-size:16px!important}h2.macc:after{content:"";width:8px;height:8px;border-right:2px solid #8a9099;border-bottom:2px solid #8a9099;transform:rotate(45deg);transition:transform .2s;margin-right:4px}h2.macc.open{border-color:#ff7a1a!important;color:#ff7a1a}h2.macc.open:after{transform:rotate(-135deg);border-color:#ff7a1a}h2.macc+ul{display:none!important;margin:8px 0 4px!important}h2.macc.open+ul{display:grid!important}'+
+'body>footer{padding-bottom:96px!important}'+
+'}';
+var st=document.createElement('style');st.textContent=c;document.head.appendChild(st);
+window.addEventListener('scroll',function(){D.classList.toggle('mscr',window.scrollY>500)},{passive:true});
+if(hd&&!hd.querySelector('.msrch')){var a=document.createElement('a');a.className='msrch';a.href='/';a.onclick=function(){try{sessionStorage.setItem('pp_s','1')}catch(e){}};a.setAttribute('aria-label','검색');a.innerHTML=sv('search');hd.appendChild(a)}
+if(H){try{if(sessionStorage.getItem('pp_s')){sessionStorage.removeItem('pp_s');setTimeout(openSearch,200)}}catch(e){}}
+if(P==='/lecture'||P==='/lecture.html'){[].forEach.call(document.querySelectorAll('main h2'),function(h){var u=h.nextElementSibling;if(!u||!u.classList.contains('grid'))return;h.classList.add('macc');h.setAttribute('role','button');h.tabIndex=0;h.onclick=function(){var o=h.classList.contains('open');[].forEach.call(document.querySelectorAll('h2.macc.open'),function(x){x.classList.remove('open')});if(!o){h.classList.add('open');if(window.innerWidth<=760)setTimeout(function(){window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-60,behavior:'smooth'})},30)}}})}
+var vd=document.querySelector('ul.vids');
+if(vd){var n=vd.children.length;if(n>6){vd.classList.add('mcut');var b=document.createElement('button');b.type='button';b.className='mmore';b.textContent='단원 강의 '+n+'편 전체 보기';b.onclick=function(){vd.classList.remove('mcut');b.remove()};vd.parentNode.insertBefore(b,vd.nextSibling)}
+ document.addEventListener('click',function(e){var y=e.target.closest('.yt');if(y&&y.parentNode.tagName==='LI')y.parentNode.classList.add('play')})}
+var on=document.querySelector('#ppbar .pt a.on');if(on){var pt=on.parentNode;pt.scrollLeft=on.offsetLeft-(pt.clientWidth-on.offsetWidth)/2}
+})();
 })();
