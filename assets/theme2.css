@@ -123,3 +123,28 @@ h2.macc.open{border-color:#3d7ea6!important;color:#3d7ea6!important}
 
 .brow .side{border-radius:8px!important}
 .hsl h2{border:0!important}
+
+/* 주요 배너 축소 */
+.hxg{align-items:start!important}
+.hsl{min-height:0!important;padding:20px 28px!important;border-width:8px!important;gap:16px!important}
+.hsl h2{font-size:26px!important;margin:10px 0 8px!important;line-height:1.34!important}
+.hsl p{font-size:14.5px!important}
+.hk{font-size:12px!important;padding:4px 10px!important}
+.hst{margin:12px 0 14px!important;gap:18px!important}.hst b{font-size:17px!important}.hst span{font-size:12px!important}
+.hgo{height:40px!important;padding:0 18px!important;font-size:14.5px!important}
+.hph{max-width:250px!important;border-width:6px!important}
+.htabs button{padding-top:10px!important;padding-bottom:10px!important}
+.hga{padding:14px 16px!important}.hgh{margin-bottom:8px!important}
+.hgg{gap:6px!important}.hgg a{height:34px!important}
+.hre{padding-top:10px!important;padding-bottom:10px!important}
+@media(max-width:760px){
+.hsl{padding:12px 14px!important;border-width:6px!important}
+.hsl .hk,.hsl p,.hsl .hst{display:none!important}
+.hsl h2{font-size:17px!important;margin:0 0 8px!important}
+.hgo{height:34px!important;padding:0 14px!important;font-size:13px!important}
+.htabs button{padding-top:7px!important;padding-bottom:7px!important}
+}
+.hsl .hst{display:none!important}
+.hph{max-width:200px!important}
+.hgo{margin-top:14px}
+@media(max-width:760px){.hga{padding:10px 14px!important}.hga:not(.open) .hgh{margin-bottom:0!important}.hgo{margin-top:0}}
