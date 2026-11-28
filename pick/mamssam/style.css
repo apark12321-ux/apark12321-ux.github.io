@@ -17,10 +17,10 @@ to{opacity:1}
 @keyframes sheetUp{0%{transform:translateY(40px);opacity:.4}
 to{transform:none;opacity:1}
 }
-:root{--blue:#ff7a1a;--blue-d:#e8650a;--blue-l:#fff3ea;--blue-ll:#fff8f2;--orange:#12a5c6;--orange-l:#e3f6fa;--yellow:#FFC233;--yellow-l:#FFF8E1;--green:#12A150;--green-l:#E6F7EE;--red:#E5484D;--red-l:#FDECEC;--ink:#1f2329;--ink2:#3A4358;--muted:#6B7488;--line:#E4E8F0;--bg:#F5F7FB;--card:#FFFFFF;--radius:16px;--shadow:0 1px 2px rgba(20, 27, 45, .04), 0 4px 16px rgba(20, 27, 45, .05);--sidebar:236px;color-scheme:light}
+:root{--blue:#3d7ea6;--blue-d:#e8650a;--blue-l:#eaf1f6;--blue-ll:#f1f5f9;--orange:#f0883a;--orange-l:#eef0f5;--yellow:#FFC233;--yellow-l:#FFF8E1;--green:#12A150;--green-l:#E6F7EE;--red:#E5484D;--red-l:#FDECEC;--ink:#1f2329;--ink2:#3A4358;--muted:#6B7488;--line:#E4E8F0;--bg:#F5F7FB;--card:#FFFFFF;--radius:16px;--shadow:0 1px 2px rgba(20, 27, 45, .04), 0 4px 16px rgba(20, 27, 45, .05);--sidebar:236px;color-scheme:light}
 *{box-sizing:border-box}
 body,html{margin:0;padding:0}
-body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+body{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--blue);text-decoration:none}
 h1,h2,h3,h4{margin:0;line-height:1.35;letter-spacing:-.01em}
@@ -304,13 +304,13 @@ textarea.input{resize:vertical;min-height:76px}
 .kp-on .keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;user-select:none;-webkit-user-select:none}
 .keypad button{height:64px;border-radius:16px;border:1px solid #ffd5ba;background:#fff;font-size:26px;font-weight:800;color:var(--ink);touch-action:manipulation;cursor:pointer;box-shadow:0 2px 0#ffe6d3;transition:transform .05s,background .1s}
 .keypad button:active{transform:translateY(2px);box-shadow:none;background:var(--orange-l)}
-.keypad .k-fn{font-size:18px;color:var(--ink2);background:#fff8f2}
+.keypad .k-fn{font-size:18px;color:var(--ink2);background:#f1f5f9}
 .keypad .k-ok{grid-column:4;grid-row:3/span 2;height:auto;background:var(--orange);border-color:var(--orange);color:#fff;font-size:22px;box-shadow:0 3px 0#e0601e}
 .keypad .k-ok:active{background:#f06a1f}
 .kp-on .kid-input{caret-color:transparent}
 .kid-input.active{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,48,.18)}
 .kid-hint{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
-.kid-opt .k-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#e3f6fa;color:#d9581a;font-size:13px;margin-right:8px;vertical-align:2px}
+.kid-opt .k-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#eef0f5;color:#d9581a;font-size:13px;margin-right:8px;vertical-align:2px}
 html{-webkit-text-size-adjust:100%}
 .chip,.kid-sheet,.lesson-row,.unit-card,a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (hover:none) and (pointer:coarse){.btn{min-height:44px}
@@ -1071,7 +1071,7 @@ a.card:active,.unit-card:active,.road-row:active,.top-tab:active,.chip:active,.b
    고등: 시험지·교과서 같은 명조(Noto Serif KR) 제목 + 프리텐다드 본문
    로고(학부모픽)는 모든 교급에서 Jua로 고정 */
 :root{--brand-font:'Jua',sans-serif}
-body.fl-e{--round:'Jua',sans-serif;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
+body.fl-e{--round:'Jua',sans-serif;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
 body.fl-m{--round:'Do Hyeon','Pretendard Variable',sans-serif}
 body.fl-h{--round:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo',serif}
 body.fl-h h1,body.fl-h h2,body.fl-h h3,body.fl-h .page-head h1,body.fl-h .card h2,body.fl-h .hero .h-title,body.fl-h .tile .t-val,body.fl-h .hi-q b,body.fl-h .tu-prog b{font-weight:700;letter-spacing:-.01em}
@@ -1080,9 +1080,9 @@ body.fl-e .tu-m,body.fl-e .small{line-height:1.65}
 .brand-name,.brand-mark,#splash .s-title{font-family:var(--brand-font)!important}
 body.fl-h .brand-name,body.fl-h .brand-mark,body.fl-m .brand-name,body.fl-m .brand-mark{font-weight:400}
 /* 첫 화면 카드: 각 교급의 글꼴을 미리 보여 주기 */
-.lv-card.lv-e .lv-n,.lv-card.lv-e .lv-t{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400}
-.lv-card.lv-m .lv-n,.lv-card.lv-m .lv-t{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400}
-.lv-card.lv-h .lv-n,.lv-card.lv-h .lv-t{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700}
+.lv-card.lv-e .lv-n,.lv-card.lv-e .lv-t{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400}
+.lv-card.lv-m .lv-n,.lv-card.lv-m .lv-t{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400}
+.lv-card.lv-h .lv-n,.lv-card.lv-h .lv-t{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700}
 /* ===== 고등 경쟁력: 대시보드 · 오늘 할 일 · 타이머 · 등급 추이 ===== */
 .ed-head h1{font-size:22px}
 .ed-dash{padding:16px 16px 14px}

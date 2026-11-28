@@ -8,13 +8,13 @@
 /* ---------------------------------------------------------------- 초등 */
 body.fl-e{
   --e-paper:#ffffff;--e-grid:#eef0f2;--e-ink:#2E2F36;--e-sub:#7C8088;
-  --e-pink:#F2A0C4;--e-pink-l:#FDE3EF;--e-mint:#E4F5E2;--e-butter:#FFF3C4;--e-lav:#E7E4FA;--e-sky:#fff3ea;--e-peach:#FDE4D9;
-  --e-blue:#ff7a1a;--e-blue-d:#e8650a;
+  --e-pink:#F2A0C4;--e-pink-l:#FDE3EF;--e-mint:#E4F5E2;--e-butter:#FFF3C4;--e-lav:#E7E4FA;--e-sky:#eaf1f6;--e-peach:#FDE4D9;
+  --e-blue:#3d7ea6;--e-blue-d:#e8650a;
   --sky:var(--e-blue);--sky-d:var(--e-blue-d);--sky-l:var(--e-sky);--ink:var(--e-ink);--ink2:#55585F;--muted:var(--e-sub);
   --line:#E3EEF2;--line2:#dfe2e6;--radius:26px;
   --round:'Jua',var(--sans);
-  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;
-  background:#f6f7f9!important;
+  font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;
+  background:#f3f3f5!important;
 }
 /* 크림색 모눈 종이 */
 body.fl-e .main,body.fl-e .kid,body.fl-e .onboard .ob-form{
@@ -24,7 +24,7 @@ body.fl-e .main,body.fl-e .kid,body.fl-e .onboard .ob-form{
 }
 body.fl-e .wrap{background:transparent!important}
 /* 제목: 둥근 주아체 + 분홍 형광펜 밑줄 */
-body.fl-e h1,body.fl-e h2,body.fl-e h3,body.fl-e .page-head h1{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important;color:var(--e-ink)!important;letter-spacing:-.02em}
+body.fl-e h1,body.fl-e h2,body.fl-e h3,body.fl-e .page-head h1{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important;color:var(--e-ink)!important;letter-spacing:-.02em}
 body.fl-e .page-head h1{display:inline-block;position:relative;z-index:0}
 body.fl-e .page-head h1::after{content:''!important;position:absolute;z-index:-1;left:-4px;right:-6px;bottom:.05em;width:auto!important;height:.5em!important;margin:0!important;border-radius:999px 999px 999px 999px/60% 60% 40% 40%;background:var(--e-pink)!important;opacity:.55;transform:rotate(-1.2deg)}
 body.fl-e .page-head .sub{color:var(--e-sub)!important}
@@ -44,19 +44,19 @@ body.fl-e .fm-step{border:0!important;border-radius:24px!important}
 body.fl-e .fm-step:nth-child(1){background:var(--e-pink-l)!important}
 body.fl-e .fm-step:nth-child(2){background:var(--e-sky)!important}
 body.fl-e .fm-step:nth-child(3){background:var(--e-butter)!important}
-body.fl-e .fm-n,body.fl-e .num,body.fl-e .steps li::before{background:var(--e-pink)!important;color:#fff!important;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
+body.fl-e .fm-n,body.fl-e .num,body.fl-e .steps li::before{background:var(--e-pink)!important;color:#fff!important;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
 /* 버튼·칩: 둥근 알약, 선택은 하늘색 테두리 */
-body.fl-e .btn{border-radius:999px!important;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important;letter-spacing:0}
+body.fl-e .btn{border-radius:999px!important;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important;letter-spacing:0}
 body.fl-e .btn-primary{background:var(--e-blue)!important;border-color:var(--e-blue)!important;color:#fff!important;box-shadow:0 4px 0 var(--e-blue-d)!important}
 body.fl-e .btn:not(.btn-primary){background:#fff!important;border:2px solid var(--line2)!important;color:var(--e-ink)!important}
-body.fl-e .chip{border-radius:999px!important;background:#fff!important;border:2px solid var(--line2)!important;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important}
+body.fl-e .chip{border-radius:999px!important;background:#fff!important;border:2px solid var(--line2)!important;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important}
 body.fl-e .chip.on{background:var(--e-sky)!important;border-color:var(--e-blue)!important;color:var(--e-ink)!important;box-shadow:0 3px 0 var(--e-blue)!important}
 /* 입력칸: 흰 둥근 상자, 비어 있는 곳은 하늘색 점선 */
 body.fl-e .input,body.fl-e input.input,body.fl-e select.input,body.fl-e textarea{border-radius:20px!important;border:2px solid var(--line2)!important;background:#fff!important}
 body.fl-e .input:focus{border-color:var(--e-blue)!important;box-shadow:0 0 0 4px rgba(60,180,224,.18)!important}
 body.fl-e .empty{border:2px dashed #A9DCEF!important;border-radius:26px!important;background:rgba(255,255,255,.7)!important}
 /* 바로가기 6개: 파스텔 동그란 칸 */
-body.fl-e .home-quick a{border:0!important;border-radius:22px!important;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
+body.fl-e .home-quick a{border:0!important;border-radius:22px!important;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
 body.fl-e .home-quick a:nth-child(6n+1){background:var(--e-pink-l)!important}
 body.fl-e .home-quick a:nth-child(6n+2){background:var(--e-mint)!important}
 body.fl-e .home-quick a:nth-child(6n+3){background:var(--e-butter)!important}
@@ -84,7 +84,7 @@ body.fl-m{
 /* 점 모눈 종이 */
 body.fl-m .main,body.fl-m .onboard .ob-form{background-color:var(--m-paper)!important;background-image:radial-gradient(var(--m-dot) 1.2px,transparent 1.3px)!important;background-size:20px 20px!important}
 body.fl-m .wrap{background:transparent!important}
-body.fl-m h1,body.fl-m h2,body.fl-m h3,body.fl-m .page-head h1{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important;color:var(--m-ink)!important}
+body.fl-m h1,body.fl-m h2,body.fl-m h3,body.fl-m .page-head h1{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important;color:var(--m-ink)!important}
 /* 제목 아래: 민트 마스킹테이프 */
 body.fl-m .page-head h1::after{width:96px!important;height:14px!important;border-radius:2px!important;background:repeating-linear-gradient(90deg,rgba(18,164,134,.55) 0 8px,rgba(18,164,134,.42) 8px 16px)!important;transform:rotate(-2deg);margin-top:8px!important}
 /* 카드: 플래너 칸 + 위에 테이프 한 조각 */
@@ -94,7 +94,7 @@ body.fl-m .wrap>.card:not(.hero)::before{content:'';position:absolute;top:-9px;l
 body.fl-m .wrap>.card:not(.hero):nth-of-type(3n+2)::before{background:#9FE3D2;transform:rotate(2deg)}
 body.fl-m .wrap>.card:not(.hero):nth-of-type(3n)::before{background:#FFB7AE;left:auto;right:26px}
 body.fl-m .card-head h2::before{background:var(--m-coral)!important;border-radius:2px!important}
-body.fl-m .btn{border-radius:10px!important;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important}
+body.fl-m .btn{border-radius:10px!important;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:400!important}
 body.fl-m .btn-primary{background:var(--m-mint)!important;border-color:var(--m-mint)!important;color:#fff!important;box-shadow:0 3px 0 var(--m-mint-d)!important}
 body.fl-m .chip{border-radius:8px!important}
 body.fl-m .chip.on{background:var(--m-lemon-l)!important;border-color:#E9C53A!important;color:var(--m-ink)!important}
@@ -117,7 +117,7 @@ body.fl-h .main,body.fl-h .onboard .ob-form{
   background-size:100% 100%,100% 30px!important;
 }
 body.fl-h .wrap{background:transparent!important}
-body.fl-h h1,body.fl-h h2,body.fl-h h3,body.fl-h .page-head h1{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:900!important;color:var(--h-ink)!important;letter-spacing:-.03em}
+body.fl-h h1,body.fl-h h2,body.fl-h h3,body.fl-h .page-head h1{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:900!important;color:var(--h-ink)!important;letter-spacing:-.03em}
 /* 제목: 노란 형광펜 */
 body.fl-h .page-head h1{display:inline;background:linear-gradient(transparent 58%,var(--h-hi) 58%,var(--h-hi) 92%,transparent 92%);padding:0 4px}
 body.fl-h .page-head h1::after{display:none!important}

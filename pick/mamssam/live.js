@@ -98,7 +98,7 @@
   function kidView(s, mini) {
     if (!s) return `<div class="lv-wait"><div class="lv-spin"></div><b>학부모 기기와 연결 중…</b><small>학부모 기기에서 '학습자 기기와 함께 보기'가 켜져 있어야 합니다</small></div>`;
     // 받은 값 검증: 색상은 #hex만, 핵심은 최대 3개 문자열, 강조 번호는 정수
-    const c0 = s.card || {}; const card = Object.assign({}, c0, { sc: /^#[0-9a-f]{3,8}$/i.test(c0.sc) ? c0.sc : '#ff7a1a', pts: (Array.isArray(c0.pts) ? c0.pts : []).slice(0, 3).map(String) });
+    const c0 = s.card || {}; const card = Object.assign({}, c0, { sc: /^#[0-9a-f]{3,8}$/i.test(c0.sc) ? c0.sc : '#3d7ea6', pts: (Array.isArray(c0.pts) ? c0.pts : []).slice(0, 3).map(String) });
     const hv = parseInt(s.hi, 10);
     s = Object.assign({}, s, { hi: Number.isFinite(hv) ? Math.max(-1, Math.min(2, hv)) : -1, sticker: String(s.sticker || ''), mode: ['card', 'q', 'sticker'].includes(s.mode) ? s.mode : 'card', card });
     const cardHTML = window.InfoCard ? InfoCard.card(card, true) : '';

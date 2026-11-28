@@ -6,7 +6,7 @@
    · 배경에 옅은 선 아이콘(책·전구·회로) 장식
    ===================================================================== */
 :root{
-  --sky:#ff7a1a;--sky-d:#e8650a;--sky-l:#fff3ea;--sky-ll:#fff8f2;--sky-bg:#f6f7f9;
+  --sky:#3d7ea6;--sky-d:#e8650a;--sky-l:#eaf1f6;--sky-ll:#f1f5f9;--sky-bg:#f3f3f5;
   --ink:#2A2E33;--ink2:#474D54;--muted:#808A93;--line:#e6e8eb;--line2:#dfe2e6;
   --blue:var(--sky);--blue-d:var(--sky-d);--blue-l:var(--sky-l);--blue-ll:var(--sky-ll);--seal:var(--sky);--seal-l:var(--sky-l);
   --paper:var(--sky-bg);--bg:var(--sky-bg);--card:#fff;--radius:16px;
@@ -46,7 +46,7 @@ body:not(.fl-e):not(.fl-m) h1,body:not(.fl-e):not(.fl-m) h2,body:not(.fl-e):not(
 .st-card{border-top:0!important}
 
 /* ---------- 메인 배너: 연하늘 + 아래 하늘색 곡선 띠 + 옅은 선 아이콘 ---------- */
-.hero,.hi-hero,.tt-hero,.sp-hero,.ed-dash{position:relative;overflow:hidden;background:linear-gradient(180deg,#F4FBFE 0%,#fff3ea 100%)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 6px 24px rgba(43,176,220,.12)!important;padding-bottom:64px!important}
+.hero,.hi-hero,.tt-hero,.sp-hero,.ed-dash{position:relative;overflow:hidden;background:linear-gradient(180deg,#F4FBFE 0%,#eaf1f6 100%)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 6px 24px rgba(43,176,220,.12)!important;padding-bottom:64px!important}
 .hero::before{display:block!important;content:''!important;position:absolute!important;left:-10%!important;right:-10%!important;bottom:-120px!important;top:auto!important;height:170px!important;width:auto!important;border-radius:50% 50% 0 0/100% 100% 0 0!important;background:var(--sky)!important;box-shadow:none!important;z-index:0}
 .hero::after{display:block!important;content:''!important;position:absolute!important;right:12px!important;top:10px!important;left:auto!important;bottom:auto!important;width:520px!important;height:220px!important;border-radius:0!important;background:var(--deco) no-repeat right top/contain!important;box-shadow:none!important;opacity:.9;z-index:0;pointer-events:none}
 .hero>*{position:relative;z-index:1}

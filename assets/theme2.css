@@ -1,0 +1,125 @@
+@font-face{font-family:"PPHead";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--o:#3d7ea6;--o2:#eaf1f6;--t:#f0883a;--t2:#eef0f5;--nv:#23294d;--bg:#f3f3f5;--ink:#23262e;--hd:"PPHead","Noto Sans KR",sans-serif;--bd:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+html body{font-family:var(--bd);color:#23262e;background:#f3f3f5}
+body button,body input,body select,body textarea{font-family:var(--bd)}
+
+/* 제목 서체 */
+.nlg,.lg,#ppbar .pl,.cv h2,.lead h3,.hsl h2,.hero h1,.ttl h1,.smhd h2,.smhd h3,body>.hero~main h2,.hgh b,#ppfoot b{font-family:var(--hd)!important;font-weight:400!important;letter-spacing:-.01em!important}
+
+/* 상단 */
+.nlg,.lg,#ppbar .pl{color:#23294d!important}
+.nlg em,.lg em,#ppbar .pl em{color:#f0883a!important}
+.nh,body>header{border-bottom:3px solid #23294d!important}
+.nsr input{border:2px solid #23294d!important;border-radius:8px!important;background:#fff!important}
+.nall{background:#23294d!important;border-radius:6px!important}
+.ngn a.on,.gnb a.on{color:#3d7ea6!important}
+
+/* 주요 배너: 칠판 */
+.hxm{border-radius:10px!important;overflow:hidden;box-shadow:none!important;border:0!important}
+.hsl{background:#2f7a5a!important;background-image:radial-gradient(circle at 20% 15%,rgba(255,255,255,.07),transparent 45%),radial-gradient(circle at 85% 80%,rgba(0,0,0,.12),transparent 50%)!important;border:10px solid #b98a52;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.hsl h2{color:#fff!important;font-size:38px;line-height:1.36!important}
+.hsl h2 em{color:#ffd9a8!important}
+.hsl p{color:#e4f1ea!important}
+.hk{background:transparent!important;color:#fff!important;border:1.5px dashed rgba(255,255,255,.7);border-radius:6px!important}
+.hst span{color:#cfe5da!important}.hst b{color:#fff!important}
+.hgo{background:#f0883a!important;border-radius:8px!important;color:#fff!important}
+.hph{border-radius:4px!important;border:8px solid #fff;box-shadow:0 14px 26px -14px rgba(0,0,0,.6)!important;transform:rotate(2deg)}
+.htb{background:#fff}
+.htabs button.on{color:#23294d!important}.htabs button.on small{color:#f0883a!important}
+.htabs button i,.htabs button.on i{background:#3d7ea6!important}
+.hga{border-radius:10px!important;border:1px solid #e1e3ea!important;box-shadow:none!important}
+.hgg a{border-radius:6px!important}
+.hre{border-radius:10px!important;background:#23294d!important}
+.hre a{background:#f0883a!important;color:#fff!important;border-radius:6px!important}
+.hqm a{--c:#3d7ea6!important}.hqm a:nth-child(even){--c:#23294d!important}
+.hqm a span{border-radius:10px!important}
+
+/* 구역 표시줄 */
+#home{counter-reset:cv}
+.cv{counter-increment:cv;border-radius:0!important;background:#23294d!important;text-align:left!important;padding:18px max(20px,calc((100% - 1180px)/2 + 20px))!important;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cv:after{display:none!important}
+.cv h2{order:1;margin:0!important;font-size:25px!important;color:#fff;display:flex;align-items:center}
+.cv h2:before{content:"0" counter(cv);margin-right:14px;padding-right:14px;border-right:2px solid rgba(255,255,255,.45);line-height:1}
+.cv small{order:2;color:#c9cde0!important;font-size:14.5px!important;font-weight:500!important}
+
+/* 구역 제목 */
+.sec.g,.sec.p,.sec.s,.sec{background:#f3f3f5!important}
+.sec.p,.sec.s{background:#fff!important}
+.lead{text-align:center}
+.lead h3{font-size:31px!important;color:#23262e;margin:0 0 6px!important;display:inline-block;padding-bottom:10px;border-bottom:2px solid #23262e}
+.lead h3 em{color:#3d7ea6!important}
+.lead p{font-size:15.5px!important;font-weight:500!important;color:#6b7080!important;margin:0 0 6px!important}
+.lead{display:flex;flex-direction:column-reverse;align-items:center}
+
+/* 학년 버튼 */
+.gc{border-radius:8px!important;box-shadow:none!important}
+.gc.e{background:#6fa8c7!important}.gc.e2{background:#3d7ea6!important}.gc.e3{background:#2a5d82!important}.gc.m{background:#f0883a!important}.gc.h{background:#23294d!important}
+
+/* 기능 안내: 단계 표시 */
+.feat{counter-reset:ft}
+.ft{background:#fff!important;border-radius:8px!important;box-shadow:none!important;border:1px solid #e1e3ea;padding:54px 16px 24px!important}
+.ft:before{height:0!important}
+.ft .ic{counter-increment:ft;font-size:0!important;top:16px!important;width:auto!important;height:30px!important;padding:0 16px;border-radius:6px!important;background:#3d7ea6!important;box-shadow:none!important}
+.ft .ic:before{content:"STEP " counter(ft);font-size:13px;font-weight:700;color:#fff;letter-spacing:.04em}
+.ft+.ft:after{content:"→"!important;background:none!important;color:#23294d!important;font-size:22px}
+.ft b{font-size:18.5px!important;font-weight:700!important}
+
+/* 카드 */
+.cd{border-radius:8px!important;box-shadow:none!important;border:1px solid #e1e3ea!important;border-top:4px solid #23294d!important;background:#fff!important}
+.cd .lb{display:inline-block!important;width:fit-content!important;align-self:flex-start;background:#3d7ea6;color:#fff!important;border-radius:4px;padding:3px 9px;font-size:12px!important;font-weight:700}
+.cd b{font-weight:700!important}
+.cd .mr{color:#f0883a!important}
+.cd:hover{border-top-color:#f0883a!important}
+.vgrid a,.vgrid .vc{border-radius:8px!important}
+
+/* 전체 강의 목록, 하단 */
+.smx{background:#fff!important}
+.fbar{background:#23294d!important}
+.totop{border-radius:8px!important;color:#23294d!important}
+
+/* 강의실 */
+.ttl .gs a.on{background:#23294d!important}
+.stab a.on{background:#3d7ea6!important;border-color:#3d7ea6!important;color:#fff!important}
+.uc,.ucard{border-radius:8px!important}
+
+/* 하위 페이지 */
+body>.hero{background:#23294d!important;color:#fff}
+body>.hero h1{color:#fff!important}body>.hero h1 em{color:#ffd9a8!important}
+body>.hero .lead{color:#d5d8e6!important;display:block;text-align:left}
+body>.hero .bc,body>.hero .bc a{color:#aeb4cf!important}
+body>.hero .btn{background:#f0883a!important;border-radius:8px!important}
+body>.hero~main h2{border-left:0!important;padding-left:0!important;display:table;padding-bottom:8px;border-bottom:2px solid #23262e}
+body>.hero~main .box{background:#fff!important;border:0!important;border-left:4px solid #3d7ea6!important;border-right:4px solid #3d7ea6!important;border-radius:0!important}
+body>.hero~main .card{border-radius:8px!important;border-top:3px solid #23294d!important}
+body>.hero~main .card small{color:#3d7ea6!important}
+body>.hero~main .btn{border-radius:8px!important}
+.vids li{border-radius:8px!important;background:#fff}
+.yt i{background:#f0883a!important}
+body>footer{background:#23294d!important}
+
+/* 하위 메뉴 표시줄 */
+#ppbar{border-bottom:3px solid #23294d!important}
+#ppbar .pn a.on{background:#eaf1f6!important;color:#23294d!important}
+#ppbar .pt a.on{border-color:#3d7ea6!important;color:#3d7ea6!important;border-radius:6px!important}
+#ppfoot{background:#23294d!important}
+
+/* 휴대폰 */
+.mtab .mc span{background:#f0883a!important;box-shadow:0 8px 18px -6px rgba(240,136,58,.7)!important}
+.mtab .on{color:#23294d!important}
+@media(max-width:760px){
+.hsl{border-width:7px;padding:20px 18px!important}
+.hsl h2{font-size:20px!important;line-height:1.4!important}
+.cv{padding:13px 16px!important;gap:4px 12px}
+.cv h2{font-size:18px!important}.cv h2:before{margin-right:10px;padding-right:10px}
+.cv small{font-size:12.5px!important;flex-basis:100%}
+.lead h3{font-size:21px!important;padding-bottom:7px}
+.lead p{font-size:13.5px!important}
+body>.hero h1{font-size:20px!important}
+body>.hero~main h2{font-size:17px!important;display:block!important;border-bottom:2px solid #23262e!important;padding:0 0 7px!important}
+h2.macc{border:1px solid #e1e3ea!important;padding:14px!important;display:flex!important;font-family:var(--bd)!important;font-weight:700!important}
+h2.macc.open{border-color:#3d7ea6!important;color:#3d7ea6!important}
+.feat>.ft{padding:10px 12px!important;border-radius:8px!important;box-shadow:none!important}.feat .ft .ic{padding:0!important;height:38px!important;width:38px!important;background:#3d7ea6!important;border-radius:6px!important}.ft .ic:before{content:"0" counter(ft)!important;font-size:14px!important}
+}
+
+.brow .side{border-radius:8px!important}
+.hsl h2{border:0!important}

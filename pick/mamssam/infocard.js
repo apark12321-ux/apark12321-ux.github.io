@@ -6,13 +6,13 @@
   'use strict';
   const MS = () => window.MS;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const SUBJ = { kor: ['국어', '#E5484D'], math: ['수학', '#ff7a1a'], soc: ['사회', '#D97706'], sci: ['과학', '#16A34A'], eng: ['영어', '#7C3AED'], mor: ['도덕', '#0D9488'], mus: ['음악', '#DB2777'], art: ['미술', '#EA580C'], pe: ['체육', '#2563EB'], prac: ['실과', '#65A30D'] };
+  const SUBJ = { kor: ['국어', '#E5484D'], math: ['수학', '#3d7ea6'], soc: ['사회', '#D97706'], sci: ['과학', '#16A34A'], eng: ['영어', '#7C3AED'], mor: ['도덕', '#0D9488'], mus: ['음악', '#DB2777'], art: ['미술', '#EA580C'], pe: ['체육', '#2563EB'], prac: ['실과', '#65A30D'] };
   const sentences = (t) => String(t || '').split(/(?<=[.!?다요])\s+/).map(s => s.trim()).filter(s => s.length > 3);
   function edits(uid) { const st = MS().st(); st.info = st.info || {}; return st.info[uid] = st.info[uid] || {}; }
 
   function data(uid, l) {
     const u = MS().U[uid]; if (!u) return null; const e = edits(uid);
-    const subj = u.subj || 'math'; const [sn, sc] = SUBJ[subj] || ['수학', '#ff7a1a'];
+    const subj = u.subj || 'math'; const [sn, sc] = SUBJ[subj] || ['수학', '#3d7ea6'];
     const pts = (e.pts && e.pts.length ? e.pts : sentences(u.concept)).slice(0, 3);
     const mis = String((u.mistakes || [])[0] || ''); const [wrong, right] = mis.split(/\s*(?:—|→|-{2})\s*/);
     return { u, concept: u.concept || '', l: +l || 0, sn, sc, title: e.title || (u.lessons || [])[+l || 0] || u.title, unit: u.title, pts, ex: e.ex || u.warmup || '', wrong: e.wrong || wrong || '', right: e.right || right || '', q: e.q || String(u.check || '').replace(/^"|"$/g, ''), next: u.next || '', script: (u.script || [])[Math.min(+l || 0, (u.script || []).length - 1)] || '', grade: `${u.grade}학년 ${u.sem}학기` };

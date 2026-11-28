@@ -42,7 +42,7 @@ hr,.rule{border:0;border-top:1px solid var(--line)}
 /* 히어로: 평면 남색 띠, 장식 제거 */
 .hero,.hi-hero,.tt-hero,.sp-hero,.ed-dash{background:var(--blue)!important;border-radius:var(--radius)!important;box-shadow:none!important;border:0!important;color:#fff}
 .hero::before,.hero::after,.tt-hero::before,.tt-hero::after,.sp-hero::before,.sp-hero::after{display:none!important}
-.hero .h-title,.ed-dash .h-title{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:900;letter-spacing:-.02em}
+.hero .h-title,.ed-dash .h-title{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:900;letter-spacing:-.02em}
 .hero .badge,.hi-hero .badge{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
 .ed-k{background:transparent!important;border:1px solid rgba(255,255,255,.28);border-radius:2px!important}
 .ed-goal{border-radius:2px!important;background:transparent!important}
@@ -102,11 +102,11 @@ input.input,select.input,textarea.input,.input{border-radius:3px!important;borde
 
 /* 브랜드 표기: 아이콘 사각형 대신 글자 로고 + 인장 */
 .brand-mark{background:var(--seal)!important;border-radius:2px!important;box-shadow:none!important;width:30px!important;height:30px!important;font-size:14px!important;color:#fff!important}
-.brand-name{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:22px!important;color:var(--ink)!important;letter-spacing:-.02em}
+.brand-name{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:22px!important;color:var(--ink)!important;letter-spacing:-.02em}
 
 /* ---------- 첫 화면(학교급 선택) ---------- */
 .lv-wrap{background:var(--paper)}
-.lv-head h1{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700}
+.lv-head h1{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700}
 .lv-tag{border-radius:2px!important;border:1px solid var(--ink)!important;background:transparent!important}
 .lv-card{background:#fff!important;border:1px solid var(--line2)!important;border-top:4px solid var(--sc)!important;text-align:left}
 .lv-card.lv-h{background:#fff!important;color:var(--ink)!important;border-color:var(--line2)!important;border-top-color:var(--blue)!important}
@@ -124,7 +124,7 @@ input.input,select.input,textarea.input,.input{border-radius:3px!important;borde
 .ed-todo li:last-child a,.ed-todo li:last-child button{border-bottom:0!important}
 .ed-timer{border-top:3px solid var(--ink)!important}
 .ed-timer.on{background:#fff!important}
-.ed-clock{color:var(--ink)!important;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700}
+.ed-clock{color:var(--ink)!important;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700}
 .ed-subj .chip.on{background:var(--ink)!important;border-color:var(--ink)!important}
 .st-card{border-left:0!important;border-top:3px solid var(--seal)!important}
 .st-flag{border-radius:2px!important}
@@ -155,9 +155,9 @@ input.input,select.input,textarea.input,.input{border-radius:3px!important;borde
 /* ---------- 첫 구동 화면 ---------- */
 #splash{background:var(--blue)!important}
 #splash .s-sun,#splash .s-cloud{display:none!important}
-#splash .s-title{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:58px!important;text-shadow:none!important;animation:none!important;letter-spacing:-.02em}
+#splash .s-title{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:58px!important;text-shadow:none!important;animation:none!important;letter-spacing:-.02em}
 #splash .s-title::after{content:'';display:block;width:56px;height:3px;background:#E9C46A;margin:14px auto 0}
-#splash .s-sub{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:600!important;margin-top:18px!important}
+#splash .s-sub{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:600!important;margin-top:18px!important}
 #splash .s-sub2{opacity:.75}
 #splash .s-skip{border-radius:2px!important}
 

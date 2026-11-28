@@ -299,7 +299,7 @@
     for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; t += lbl((cx + 52 * Math.sin(a)).toFixed(1), (cy - 52 * Math.cos(a) + 4.5).toFixed(1), i); }
     const ha = ((h % 12) + m / 60) * Math.PI / 6, ma = m * Math.PI / 30;
     t += `<line x1="${cx}" y1="${cy}" x2="${(cx + 34 * Math.sin(ha)).toFixed(1)}" y2="${(cy - 34 * Math.cos(ha)).toFixed(1)}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
-    t += `<line x1="${cx}" y1="${cy}" x2="${(cx + 58 * Math.sin(ma)).toFixed(1)}" y2="${(cy - 58 * Math.cos(ma)).toFixed(1)}" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round"/>`;
+    t += `<line x1="${cx}" y1="${cy}" x2="${(cx + 58 * Math.sin(ma)).toFixed(1)}" y2="${(cy - 58 * Math.cos(ma)).toFixed(1)}" stroke="#3d7ea6" stroke-width="2.5" stroke-linecap="round"/>`;
     t += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="currentColor"/>`;
     return svgWrap(t, 160, 160);
   };

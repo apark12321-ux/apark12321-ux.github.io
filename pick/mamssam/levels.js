@@ -23,7 +23,7 @@
     e: `<svg viewBox="0 0 160 120" aria-hidden="true"><g class="pa-e">
       <rect class="blk b1" x="22" y="74" width="34" height="34" rx="7" fill="#FFB547"/><text x="39" y="98" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">가</text>
       <rect class="blk b2" x="62" y="74" width="34" height="34" rx="7" fill="#4A7DF0"/><text class="b2t" x="79" y="98" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">1</text>
-      <rect class="blk b3" x="102" y="74" width="34" height="34" rx="7" fill="#ff7a1a"/><text x="119" y="98" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">A</text>
+      <rect class="blk b3" x="102" y="74" width="34" height="34" rx="7" fill="#3d7ea6"/><text x="119" y="98" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">A</text>
       <g class="star"><path d="M80 14l6 12 13 2-9.5 9 2.3 13L80 44l-11.8 6 2.3-13-9.5-9 13-2z" fill="#FFD84D" stroke="#F4B400" stroke-width="2" stroke-linejoin="round"/></g>
       <g class="crayon"><rect x="104" y="22" width="40" height="10" rx="3" fill="#E5484D" transform="rotate(-35 124 27)"/><path d="M104 40l-8 6 3-9z" fill="#2A2E33"/></g></g></svg>`,
     m: `<svg viewBox="0 0 160 120" aria-hidden="true"><g class="pa-m">
