@@ -16,7 +16,7 @@
   const LV = {
     e: { n: '초등', t: '상위권 기초·심화', ic: '🧒', c: '#4A7DF0', d: '상위권 진단으로 현재 위치를 확인하고, 심화·고난도 과제를 학부모와 함께 운영합니다', pts: ['상위권 진단(12문항) · 상위 n% · 약점 영역', '전 과목 심화 서술형 · 고난도 변별 문항', '시험 역산 과제표 · 간격 복습 · 백지 인출', '학부모 지원: 단원 설명 자료 · 학습 상담'] },
     m: { n: '중등', t: '최상위 변별 학습', ic: '🎒', c: '#12A150', d: '상위권 진단과 고난도 문항으로 변별 구간을 돌파하는 자기 주도 학습', pts: ['상위권 진단 · 상대 위치 추정 · 약점 단원 배정', '심화 사고력 · 고난도 문항 · 해설', '최상위 학습법: 메타인지 예측 · 간격 복습 · 섞어 풀기', '학교 시험 역산 과제표 · 학급 시간표 연동'] },
-    h: { n: '고등', t: '수능·대입 상위권 전략', ic: '🎯', c: '#1F2A44', d: '1:1 온라인 개념 과외, 수능·대입 핵심 정리, 전형별 1:1 대입 진단까지 상위권 전략을 한곳에서 운영합니다', pts: ['1:1 개념 과외: 수능 빈출 개념 정리 → 핵심 문항 → 확인 문항', '수능 핵심 정리: 과목별 출제 구조와 전략', '대입 핵심 정리: 핵심 변화 · 최저 계산기 · 전형 일정', '1:1 대입 진단 · 가채점 · 합격 가늠 · 등급 추이'] }
+    h: { n: '고등', t: '수능·대입 상위권 전략', ic: '🎯', c: '#1F2A44', d: '개념 집중 학습, 수능·대입 핵심 정리, 전형별 1:1 대입 진단까지 상위권 전략을 한곳에서 운영합니다', pts: ['개념 집중 학습: 수능 빈출 개념 정리 → 핵심 문항 → 확인 문항', '수능 핵심 정리: 과목별 출제 구조와 전략', '대입 핵심 정리: 핵심 변화 · 최저 계산기 · 전형 일정', '1:1 대입 진단 · 가채점 · 합격 가늠 · 등급 추이'] }
   };
   // 첫 화면: 글은 최소로, 학교급마다 움직이는 그림 한 장 + 이름 + 한 줄
   const ART = {
@@ -166,7 +166,7 @@
   const todayStr = () => ymd(new Date());
 
   /* ---------- 고등: 화면 ---------- */
-  const NAV = [['home', '🏠', '홈'], ['high/timer', '⏱', '공부 타이머'], ['high/gachae', '📝', '가채점'], ['high/chance', '📊', '합격 가늠'], ['high/consult', '🎓', '1:1 대입 진단'], ['high/plan', '📅', '플래너'], ['high/mock', '📈', '모의고사'], ['high/road', '🗺️', '대입 로드맵'], ['high/tutor', '👩‍🏫', '개념 과외'], ['high/pin', '🎯', '수능 족집게'], ['high/ipsi', '📌', '대입 족집게'], ['high/res', '📚', '자료실'], ['school', '🏫', '우리 학교'], ['settings', '⚙️', '설정']];
+  const NAV = [['home', '🏠', '홈'], ['high/timer', '⏱', '공부 타이머'], ['high/gachae', '📝', '가채점'], ['high/chance', '📊', '합격 가늠'], ['high/consult', '🎓', '1:1 대입 진단'], ['high/plan', '📅', '플래너'], ['high/mock', '📈', '모의고사'], ['high/road', '🗺️', '대입 로드맵'], ['high/tutor', '👩‍🏫', '개념 학습'], ['high/pin', '🎯', '수능 핵심 전략'], ['high/ipsi', '📌', '대입 핵심 정보'], ['high/res', '📚', '자료실'], ['school', '🏫', '우리 학교'], ['settings', '⚙️', '설정']];
   const BNAV = [['home', '🏠', '홈'], ['high/timer', '⏱', '타이머'], ['high/gachae', '📝', '가채점'], ['high/consult', '🎓', '대입 진단']];
   const layout = (nav, html) => MS().layout(nav, `<div class="hi">${html}</div>`);
   const hero = (kid) => {
@@ -189,7 +189,7 @@
       ${E ? E.dash(kid) : hero(kid)}
       ${E ? E.top3(kid) : ''}
       ${E ? E.timerCard(false) : ''}
-      <div class="hi-quick">${[['high/tutor', '👩‍🏫', '개념 과외', window.TutorApp ? `${tuDone}/${TutorApp.C.length}` : ''], ['high/pin', '🎯', '수능 족집게', `${pinDone}/${pinAll}`], ['high/ipsi', '📌', '대입 족집게', '최저·면접·정시'], ['high/consult', '🎓', '대입 진단', '전형별 1:1']].map(([hh, i, n, sub]) => `<a class="hi-q" href="#${hh}"><span class="hi-q-i">${i}</span><b>${n}</b><small>${esc(sub)}</small></a>`).join('')}</div>
+      <div class="hi-quick">${[['high/tutor', '👩‍🏫', '개념 학습', window.TutorApp ? `${tuDone}/${TutorApp.C.length}` : ''], ['high/pin', '🎯', '수능 핵심 전략', `${pinDone}/${pinAll}`], ['high/ipsi', '📌', '대입 핵심 정보', '최저·면접·정시'], ['high/consult', '🎓', '대입 진단', '전형별 1:1']].map(([hh, i, n, sub]) => `<a class="hi-q" href="#${hh}"><span class="hi-q-i">${i}</span><b>${n}</b><small>${esc(sub)}</small></a>`).join('')}</div>
       ${window.ConsultApp ? `<div class="ed-stage">${ConsultApp.stageCard(kid)}</div>` : ''}
       <details class="card home-fold mt12"><summary>더 보기 <span class="xs muted">등급 추이 · 오늘 계획 · 대입 일정</span></summary>
       <div class="fold-sec"><div class="card-head"><h2>📈 등급 추이</h2><button class="more" data-act="hiMockAdd" style="border:0;background:none;cursor:pointer">+ 기록</button></div>${trend || '<div class="empty small"><div class="e-ico">📈</div>모의고사 등급을 기록하면 과목별 추이와 목표선을 표시합니다.<div class="mt8"><button class="btn btn-sm btn-primary" data-act="hiMockAdd">+ 등급 기록</button></div></div>'}</div>
@@ -203,7 +203,7 @@
     const kid = MS().kid(), h = hi(), nw = newSystem(kid);
     const open = MS().st()._hiPin || SUBJ_H[0].k;
     return layout('high/pin', `
-      <div class="page-head"><div><h1>수능 족집게</h1><div class="sub">${examYear(kid)}학년도 ${nw ? '통합형' : '현행'} 수능 기준 · 과목별 출제 구조와 필수 전략</div></div></div>
+      <div class="page-head"><div><h1>수능 핵심 전략</h1><div class="sub">${examYear(kid)}학년도 ${nw ? '통합형' : '현행'} 수능 기준 · 과목별 출제 구조와 필수 전략</div></div></div>
       <div class="chips scroll-x hi-sub">${SUBJ_H.map(s => `<button class="chip ${s.k === open ? 'on' : ''}" data-act="hiPinTab" data-k="${s.k}" style="--sc:${s.c}">${s.ic} ${s.n} <span class="xs">${s.pts.filter((_, i) => h.pin[s.k + i]).length}/${s.pts.length}</span></button>`).join('')}</div>
       ${SUBJ_H.filter(s => s.k === open).map(s => `<div class="card" style="--sc:${s.c}"><div class="card-head"><h2>${s.ic} ${s.n}</h2><span class="xs muted">${s.pts.filter((_, i) => h.pin[s.k + i]).length}/${s.pts.length} 실천 중</span></div>
         <div class="hi-struct"><div class="c-t">출제 구조</div>${esc(nw ? s.nxt : s.cur)}${nw ? `<div class="xs muted mt4">현행(~2027학년도): ${esc(s.cur)}</div>` : `<div class="xs muted mt4">2028학년도부터: ${esc(s.nxt)}</div>`}</div>
@@ -272,7 +272,7 @@
   function legal() {
     return MS().layout('settings', `
       <div class="page-head"><div><h1>저작권 · 광고 · 개인정보 안내</h1><div class="sub">학부모픽을 안전하게 운영하기 위한 기준</div></div></div>
-      <div class="card"><h2>저작권</h2><p class="small mt8">수업 카드·개념 과외(개념 정리·족집게·확인 문항·해설)·체크리스트·면접 예상 질문은 학부모픽이 직접 작성한 자료입니다. 평가원·EBS·교육청·대교협·KERIS·한국과학창의재단 등 외부 기관의 자료(기출문제, 교재, 영상, 통계)는 복제하지 않고 공식 페이지로 연결만 하며, 그 저작권은 각 기관에 있습니다. 유튜브 영상은 각 채널의 저작물로 유튜브 공식 플레이어를 통해 재생합니다. 교육과정 정보는 교육부 고시를 바탕으로 요약했습니다.</p></div>
+      <div class="card"><h2>저작권</h2><p class="small mt8">수업 카드·개념 학습(개념 정리·핵심·확인 문항·해설)·체크리스트·면접 예상 질문은 학부모픽이 직접 작성한 자료입니다. 평가원·EBS·교육청·대교협·KERIS·한국과학창의재단 등 외부 기관의 자료(기출문제, 교재, 영상, 통계)는 복제하지 않고 공식 페이지로 연결만 하며, 그 저작권은 각 기관에 있습니다. 유튜브 영상은 각 채널의 저작물로 유튜브 공식 플레이어를 통해 재생합니다. 교육과정 정보는 교육부 고시를 바탕으로 요약했습니다.</p></div>
       <div class="card mt12"><h2>광고</h2><p class="small mt8">광고는 콘텐츠와 구분되도록 "AD" 표시를 붙여 노출합니다. 학부모픽은 광고주의 서비스를 보증하지 않으며, 유료 입시 상담·학원은 학원법상 등록 대상이므로 이용 전 등록 여부를 확인하시기 바랍니다. "합격 보장" 등 표시·광고법에 어긋나는 문구의 광고는 게재하지 않습니다. 중학생 본인 모드에는 광고를 싣지 않습니다.</p></div>
       <div class="card mt12"><h2>개인정보</h2><p class="small mt8">학습 기록·이름·학년은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다. 광고 문의 폼으로 보내 주신 연락처는 문의 응대 목적으로만 사용하고, 응대 완료 후 1년 이내 파기합니다. 우리 학교 기능은 나이스 교육정보 개방 포털의 공개 정보(급식·학사일정)를 사용합니다.</p></div>
       <div class="card mt12"><h2>면책</h2><p class="small mt8">대입 일정·전형 정보는 일반적인 내용을 정리한 것으로, 정확한 내용은 평가원·대교협·각 대학의 공식 공지를 기준으로 합니다. 학부모픽은 입시 결과에 대해 책임지지 않습니다.</p></div>`);
@@ -282,7 +282,7 @@
     switch (a[1]) { case 'pin': return pin(); case 'plan': return plan(); case 'mock': return mock(); case 'road': return road(); case 'res': return res(); case 'gachae': return window.ScoreApp ? ScoreApp.gcPage() : home(); case 'chance': return window.ScoreApp ? ScoreApp.chancePage() : home(); case 'timer': return window.EdgeApp ? EdgeApp.timerPage() : home(); case 'tutor': case 'ipsi': return window.TutorApp ? TutorApp.page(a) : home(); case 'consult': return window.ConsultApp ? ConsultApp.page(a) : consult(); default: return home(); }
   }
   function more() {
-    MS().modal(`<h2>전체 메뉴</h2><div class="list">${[['high/gachae', '📝', '가채점', '원점수 → 등급 → 최저 확인'], ['high/chance', '📊', '합격 가늠', '작년 입결과 내 성적 비교'], ['high/consult', '🎓', '1:1 대입 진단', '현재 단계 · 전형 적합도 · 수시 6장·정시 3장 보고서'], ['high/plan', '📅', '플래너', '오늘 할 일 · 주간 계획'], ['high/mock', '📈', '모의고사 기록', '등급 추이 · 목표선'], ['high/road', '🗺️', '대입 로드맵 · 캘린더', '학년별 과제와 연간 일정'], ['high/res', '📚', '공식 자료실', '평가원·EBSi·어디가·교육청'], ['school', '🏫', '우리 학교', '급식 · 학사일정 · 시험 D-day · 시간표'], ['settings', '⚙️', '설정', '학생 정보 · 백업'], ['legal', '📄', '저작권·광고·개인정보', '운영 기준 안내'], ['high/tutor', '👩‍🏫', '개념 과외', '수능 빈출 개념 정리 · 확인 문항'], ['high/pin', '🎯', '수능 족집게', '과목별 출제 구조 · 필수 전략'], ['high/ipsi', '📌', '대입 족집게', '최저 계산기 · 면접 · 정시']].map(([t, s, a, e]) => `<a class="li" href="#${t}" style="color:inherit"><div class="li-ico">${s}</div><div class="li-main"><div class="li-t">${a}</div><div class="li-s">${e}</div></div><span class="muted">›</span></a>`).join('')}</div>`);
+    MS().modal(`<h2>전체 메뉴</h2><div class="list">${[['high/gachae', '📝', '가채점', '원점수 → 등급 → 최저 확인'], ['high/chance', '📊', '합격 가늠', '작년 입결과 내 성적 비교'], ['high/consult', '🎓', '1:1 대입 진단', '현재 단계 · 전형 적합도 · 수시 6장·정시 3장 보고서'], ['high/plan', '📅', '플래너', '오늘 할 일 · 주간 계획'], ['high/mock', '📈', '모의고사 기록', '등급 추이 · 목표선'], ['high/road', '🗺️', '대입 로드맵 · 캘린더', '학년별 과제와 연간 일정'], ['high/res', '📚', '공식 자료실', '평가원·EBSi·어디가·교육청'], ['school', '🏫', '우리 학교', '급식 · 학사일정 · 시험 D-day · 시간표'], ['settings', '⚙️', '설정', '학생 정보 · 백업'], ['legal', '📄', '저작권·광고·개인정보', '운영 기준 안내'], ['high/tutor', '👩‍🏫', '개념 학습', '수능 빈출 개념 정리 · 확인 문항'], ['high/pin', '🎯', '수능 핵심 전략', '과목별 출제 구조 · 필수 전략'], ['high/ipsi', '📌', '대입 핵심 정보', '최저 계산기 · 면접 · 정시']].map(([t, s, a, e]) => `<a class="li" href="#${t}" style="color:inherit"><div class="li-ico">${s}</div><div class="li-main"><div class="li-t">${a}</div><div class="li-s">${e}</div></div><span class="muted">›</span></a>`).join('')}</div>`);
   }
 
   /* ---------- 고등: 입력 모달 ---------- */

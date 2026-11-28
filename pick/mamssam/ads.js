@@ -18,7 +18,7 @@
     school: { name: '우리 학교 페이지', size: '가로 전체 × 100', where: '급식·학사일정·시간표를 매일 확인하는 화면 하단' },
     records: { name: '학습 기록 페이지', size: '카드형', where: '정답률·오답 노트를 보는 화면, 학습지·문제집·학원 광고에 적합' },
     high_top: { name: '고등 홈 상단 배너', size: '가로 전체 × 100', where: '수능 D-day·플래너를 매일 여는 고등 홈 상단, 인강·교재·학원 광고에 적합' },
-    high_consult: { name: '대입 컨설팅 카드', size: '카드형 (제목·설명·버튼)', where: '고등 홈·컨설팅 페이지의 네이티브 카드, 입시 컨설팅·학원·과외 플랫폼에 적합' },
+    high_consult: { name: '대입 컨설팅 카드', size: '카드형 (제목·설명·버튼)', where: '고등 홈·컨설팅 페이지의 네이티브 카드, 입시 정보·학습 서비스에 적합' },
     splash: { name: '앱 첫 화면 하단', size: '가로 전체 × 100', where: '앱을 열 때마다 4~5초 보이는 첫 화면 아래, 브랜드 인지 광고에 적합' },
     guide: { name: '학습 가이드 (검색 유입)', size: '본문 중간 + 하단', where: '구글·네이버 검색으로 들어오는 단원별 학습 가이드 페이지' }
   };
@@ -109,19 +109,18 @@
         <li><b>문의</b> · 아래 양식을 제출하면 1~2일 내 이용자 수·노출 수와 견적을 메일로 회신합니다.</li>
         <li><b>소재 전달</b> · 제목 1줄 + 설명 1줄 + 링크 (배너 이미지는 선택). 소재 제작은 무상 지원합니다.</li>
         <li><b>게재·리포트</b> · 월 단위 게재, 노출·클릭 리포트를 매주 제공합니다. 무료 체험 신청 등 성과 기준(CPA) 계약도 가능합니다.</li></ol></div>
-      <div class="card mt16" id="adLead"><h2>광고 문의</h2>
+      <div class="card mt16" id="adLead"><h2>문의 접수</h2>
         <form id="adForm" class="ad-form">
           <div class="form-grid">
-            <div class="field"><label>회사·브랜드</label><input class="input" name="company" required maxlength="100" placeholder="예: ○○학습지"></div>
+            <div class="field"><label>회사 · 브랜드 또는 성명</label><input class="input" name="company" required maxlength="100" placeholder="예: ○○학습지"></div>
             <div class="field"><label>담당자</label><input class="input" name="contact" required maxlength="60"></div>
             <div class="field"><label>이메일</label><input class="input" name="email" type="email" required maxlength="120"></div>
             <div class="field"><label>연락처 <span class="xs muted">(선택)</span></label><input class="input" name="phone" maxlength="30" inputmode="tel"></div>
             <div class="field"><label>관심 지면</label><select class="input" name="slot"><option value="">미정</option>${Object.entries(SLOTS).map(([k, S]) => `<option value="${k}" ${k === new URLSearchParams(location.hash.split('?')[1] || '').get('slot') ? 'selected' : ''}>${S.name}</option>`).join('')}<option value="all">전체 패키지</option></select></div>
             <div class="field"><label>월 예산</label><select class="input" name="budget"><option value="">미정</option><option>30만 원 이하</option><option>30~100만 원</option><option>100~300만 원</option><option>300만 원 이상</option><option>성과 기준(CPA) 희망</option></select></div>
           </div>
-          <div class="field"><label>내용</label><textarea class="input" name="message" rows="4" maxlength="2000" placeholder="광고 상품·서비스, 희망 기간, 대상 학년 등을 기재하십시오"></textarea></div>
-          <button class="btn btn-primary" type="submit">문의 제출</button>
-          <p class="xs muted mt8">입력 정보는 광고 상담 목적으로만 사용 · 상담 종료 후 파기</p>
+          <div class="field"><label>내용</label><textarea class="input" name="message" rows="4" maxlength="2000" placeholder="문의 내용 (광고, 제휴, 저작권, 개인정보 요청 등)"></textarea></div>
+          <label class="xs" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" required style="margin-top:3px"><span><b>개인정보 수집 · 이용 동의 (필수)</b><br>수집 항목: 회사 · 브랜드, 담당자, 이메일, 연락처(선택), 문의 내용 · 이용 목적: 광고 문의 회신과 상담 · 보유 기간: 상담 종료 후 6개월 이내 파기 · 동의 거부 시 문의 접수 불가</span></label> <button class="btn btn-primary" type="submit">문의 제출</button> <p class="xs muted mt8">입력 정보는 광고 상담 목적으로만 사용 · <a href="/privacy">개인정보처리방침</a></p>
         </form></div>`;
     return MS().layout('ads', html);
   }

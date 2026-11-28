@@ -1,5 +1,5 @@
 /* 학부모픽 고등 — 경쟁력 모듈
-   벤치마킹 축: ①지금 할 일(시점 맞춤) ②성적 추이·목표 갭(성적 분석) ③순공 시간(공부 습관) ④개념 과외(즉시 학습) ⑤무료·로그인 없음
+   벤치마킹 축: ①지금 할 일(시점 맞춤) ②성적 추이·목표 갭(성적 분석) ③순공 시간(공부 습관) ④개념 학습(즉시 학습) ⑤무료·로그인 없음
    · 대시보드 KPI(D-day · 오늘 순공 · 최근 평균 등급 · 목표 갭)
    · 오늘 할 일 3가지(지금 단계 + 다음 개념 + 플래너 + 기록 공백을 하나로)
    · 공부 타이머(과목별 스톱워치, 새로고침해도 이어짐, 목표보다 일찍 끝내도 기록)
@@ -77,11 +77,11 @@
     if (!daySec(h, today()) && !h.timer.run) out.push(['⏱', '공부 타이머로 오늘 첫 학습 시작', 'act', 'edStart', '30초']);
     if (window.ConsultApp) { const s = ConsultApp.stage(kid); if (s && s.do && s.do.length) { const act = s.do.find(t => !/마감|끝났|전부$/.test(t)) || s.do[0]; out.push(['📍', act, 'href', '#high/consult', '현재 단계 · ' + s.title]); } }
     const plan = h.plan.filter(p => p.date === today() && !p.done)[0]; if (plan) out.push(['📅', plan.title, 'href', '#high/plan', '오늘 계획']);
-    if (window.TutorApp) { const c = TutorApp.nextConcept(); if (c) out.push(['👩‍🏫', `개념 과외: ${c.t}`, 'href', '#high/tutor/' + c.id, '3분']); }
+    if (window.TutorApp) { const c = TutorApp.nextConcept(); if (c) out.push(['👩‍🏫', `개념 학습: ${c.t}`, 'href', '#high/tutor/' + c.id, '3분']); }
     if (!h.mock.length) out.push(['📈', '최근 모의고사 등급 기록', 'act', 'hiMockAdd', '1분']);
     if (!h.goal.univ && !+h.goal.avg) out.push(['🎯', '목표 대학·목표 등급 설정', 'act', 'edGoal', '30초']);
     if (!h.plan.some(p => p.date === today())) out.push(['📅', '오늘 과제 1개 등록', 'act', 'hiAdd', '추천 목록에서 선택']);
-    out.push(['🎯', '변별 문항 전략 1과목 점검', 'href', '#high/pin', '수능 족집게 · 과목별 필수 전략']);
+    out.push(['🎯', '변별 문항 전략 1과목 점검', 'href', '#high/pin', '수능 핵심 전략 · 과목별 필수 전략']);
     const list = out.slice(0, 3);
     return `<div class="card ed-top3"><div class="card-head"><h2>오늘 할 일 3가지</h2><a class="more" href="#high/plan">플래너 ›</a></div>
       <ol class="ed-todo">${list.map(([i, t, kind, v, tag], n) => `<li>${kind === 'href' ? `<a href="${v}">` : `<button data-act="${v}">`}<span class="ed-n">${n + 1}</span><span class="ed-t"><b>${esc(t)}</b><small>${i} ${esc(tag)}</small></span><span class="ed-go">›</span>${kind === 'href' ? '</a>' : '</button>'}</li>`).join('')}</ol></div>`;

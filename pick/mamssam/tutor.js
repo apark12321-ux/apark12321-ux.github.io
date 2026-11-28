@@ -1,4 +1,4 @@
-/* 학부모픽 — 고등 1:1 온라인 개념 과외 · 대입 족집게 · 입시 전략 도구
+/* 학부모픽 — 고등 개념 집중 학습 · 대입 핵심 정보 · 입시 전략 도구
    모든 개념 정리·문항·해설은 학부모픽이 직접 작성한 학습 자료입니다(기출·교재 원문 미사용). */
 (function () {
   'use strict';
@@ -11,8 +11,8 @@
   const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
   const layout = (nav, html) => MS().layout(nav, `<div class="hi">${html}</div>`);
 
-  /* ---------- 개념 과외 커리큘럼 ----------
-     c: 개념 정리 3줄 · p: 족집게 한 줄 · t: 자주 하는 실수 · q: 확인 문항 [문항, 보기, 정답 index, 해설] */
+  /* ---------- 개념 학습 커리큘럼 ----------
+     c: 개념 정리 3줄 · p: 핵심 한 줄 · t: 자주 하는 실수 · q: 확인 문항 [문항, 보기, 정답 index, 해설] */
   const SUBJ = [
     { k: 'kor', n: '국어', ic: '📖', c: '#E5484D' },
     { k: 'math', n: '수학', ic: '📐', c: '#4A7DF0' },
@@ -206,7 +206,7 @@
   const S = (k) => SUBJ.find(s => s.k === k);
   const doneN = (k) => C.filter(c => (!k || c.s === k) && store().tutor[c.id] && store().tutor[c.id].ok).length;
 
-  // 오늘의 과외: 최근 모의고사에서 가장 낮은 과목의 미완료 개념부터
+  // 오늘의 개념: 최근 모의고사에서 가장 낮은 과목의 미완료 개념부터
   function nextConcept() {
     const h = store(); const rows = (h.mock || []).slice().sort((a, b) => a.date.localeCompare(b.date)); const last = rows[rows.length - 1];
     const order = SUBJ.map(s => s.k).sort((a, b) => ((last && last.g[b]) || 0) - ((last && last.g[a]) || 0));
@@ -215,27 +215,27 @@
   }
   function homeCard() {
     const c = nextConcept(); const all = C.length, d = doneN();
-    return `<div class="card mt12 tu-home"><div class="card-head"><h2>👩‍🏫 오늘의 1:1 개념 과외</h2><a class="more" href="#high/tutor">전체 커리큘럼 ›</a></div>
+    return `<div class="card mt12 tu-home"><div class="card-head"><h2>👩‍🏫 오늘의 개념 집중 학습</h2><a class="more" href="#high/tutor">전체 커리큘럼 ›</a></div>
       ${c ? `<div class="tu-next"><span class="tu-sb" style="--sc:${S(c.s).c}">${S(c.s).ic} ${S(c.s).n}</span><b>${esc(c.t)}</b>${c.hot ? '<span class="tu-hot">빈출</span>' : ''}</div>
-      <p class="xs muted mt4">개념 정리 → 족집게 → 함정 → 확인 문항까지 3분. ${d}/${all}개 완료</p>
-      <a class="btn btn-primary btn-sm mt8" href="#high/tutor/${c.id}">과외 시작 ›</a>` : `<p class="small">수능 핵심 개념 ${all}개를 모두 완료했습니다. 3일 간격 재풀이로 장기 기억을 유지합니다.</p><a class="btn btn-sm mt8" href="#high/tutor">복습</a>`}</div>`;
+      <p class="xs muted mt4">개념 정리 → 핵심 → 함정 → 확인 문항까지 3분. ${d}/${all}개 완료</p>
+      <a class="btn btn-primary btn-sm mt8" href="#high/tutor/${c.id}">학습 시작 ›</a>` : `<p class="small">수능 핵심 개념 ${all}개를 모두 완료했습니다. 3일 간격 재풀이로 장기 기억을 유지합니다.</p><a class="btn btn-sm mt8" href="#high/tutor">복습</a>`}</div>`;
   }
 
-  /* ---------- 화면: 개념 과외 목록 ---------- */
+  /* ---------- 화면: 개념 학습 목록 ---------- */
   function list() {
     const h = store(); const st = MS().st(); const open = st._tuS || 'all';
     const rows = C.filter(c => open === 'all' || c.s === open);
     const nxId = (rows.find(c => !(h.tutor[c.id] && h.tutor[c.id].ok)) || {}).id;
     return layout('high/tutor', `
-      <div class="page-head"><div><h1>1:1 온라인 개념 과외</h1><div class="sub">수능 변별 개념만 선별해 한 단계씩 진행. 개념 정리 → 족집게 → 함정 → 확인 문항</div></div></div>
+      <div class="page-head"><div><h1>개념 집중 학습</h1><div class="sub">수능 변별 개념만 선별해 한 단계씩 진행. 개념 정리 → 핵심 → 함정 → 확인 문항</div></div></div>
       <div class="card tu-intro"><div class="tu-prog"><b>${doneN()}</b>/${C.length} 개념 완료</div><div class="tu-bar"><i style="width:${Math.round(doneN() / C.length * 100)}%"></i></div>
-        <p class="xs muted mt8">오늘의 과외: 최근 모의고사 최저 등급 과목 우선 · 오답 개념은 3일 후 복습 일정 플래너 자동 등록</p></div>
+        <p class="xs muted mt8">오늘의 개념: 최근 모의고사 최저 등급 과목 우선 · 오답 개념은 3일 후 복습 일정 플래너 자동 등록</p></div>
       <div class="chips scroll-x hi-sub mt12"><button class="chip ${open === 'all' ? 'on' : ''}" data-act="tuS" data-k="all">전체 ${doneN()}/${C.length}</button>${SUBJ.map(s => `<button class="chip ${open === s.k ? 'on' : ''}" data-act="tuS" data-k="${s.k}" style="--sc:${s.c}">${s.ic} ${s.n} <span class="xs">${doneN(s.k)}/${C.filter(c => c.s === s.k).length}</span></button>`).join('')}</div>
-      <div class="list tu-list">${rows.map(c => { const r = h.tutor[c.id]; return `<a class="li" href="#high/tutor/${c.id}" style="color:inherit" ${c.id === nxId ? 'data-next="1"' : ''}><div class="li-ico" style="background:${S(c.s).c}1a">${r && r.ok ? '✅' : r ? '🔁' : S(c.s).ic}</div><div class="li-main"><div class="li-t">${esc(c.t)} ${c.hot ? '<span class="tu-hot">빈출</span>' : ''}</div><div class="li-s">${S(c.s).n} · ${r && r.ok ? '완료 ' + r.date.slice(5).replace('-', '/') : r ? '재풀이' : '3분 과외'}</div></div><span class="muted">›</span></a>`; }).join('')}</div>
+      <div class="list tu-list">${rows.map(c => { const r = h.tutor[c.id]; return `<a class="li" href="#high/tutor/${c.id}" style="color:inherit" ${c.id === nxId ? 'data-next="1"' : ''}><div class="li-ico" style="background:${S(c.s).c}1a">${r && r.ok ? '✅' : r ? '🔁' : S(c.s).ic}</div><div class="li-main"><div class="li-t">${esc(c.t)} ${c.hot ? '<span class="tu-hot">빈출</span>' : ''}</div><div class="li-s">${S(c.s).n} · ${r && r.ok ? '완료 ' + r.date.slice(5).replace('-', '/') : r ? '재풀이' : '3분 학습'}</div></div><span class="muted">›</span></a>`; }).join('')}</div>
       <p class="xs muted mt12">개념 정리·문항·해설은 학부모픽이 직접 작성한 학습 자료입니다. 심화 강의는 <a href="https://www.ebsi.co.kr" target="_blank" rel="noopener">EBSi 무료 강의</a>, 질문은 EBSi "선생님께 묻기"를 이용합니다.</p>`);
   }
 
-  /* ---------- 화면: 과외 한 차시(대화형) ---------- */
+  /* ---------- 화면: 학습 한 차시(대화형) ---------- */
   function lesson(id) {
     const c = C.find(x => x.id === id); if (!c) return list();
     const st = MS().st(); const step = st._tuStep && st._tuStep.id === id ? st._tuStep.n : 0; const ans = st._tuStep && st._tuStep.id === id ? st._tuStep.a : null;
@@ -243,7 +243,7 @@
     const bub = (who, html) => `<div class="tu-b ${who}"><span class="tu-av">${who === 'me' ? '🙋' : '👩‍🏫'}</span><div class="tu-m">${html}</div></div>`;
     const parts = [
       bub('t', `<b>${esc(kid.name)} · 오늘의 개념 "${esc(c.t)}"</b><br>소요 3분. 필수 개념부터 정리합니다.<ol class="tu-c">${c.c.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`),
-      bub('t', `<div class="tu-lbl">🎯 족집게</div>${esc(c.p)}`),
+      bub('t', `<div class="tu-lbl">🎯 핵심</div>${esc(c.p)}`),
       bub('t', `<div class="tu-lbl">⚠️ 오답 원인 · 주의 사항</div>${esc(c.trap)}`)
     ];
     const q = c.q;
@@ -251,9 +251,9 @@
     const fb = ans == null ? '' : bub('me', ans === q[2] ? '정답입니다.' : `${'①②③④'[ans]}번을 선택했습니다.`) + bub('t', `${ans === q[2] ? '👏 <b>정확합니다.</b>' : '<b>오답. 원인을 확인하면 수능에서는 득점합니다.</b>'}<br>${esc(q[3])}${ans === q[2] ? '' : '<br><span class="xs muted">3일 후 복습 일정을 플래너에 등록했습니다.</span>'}`);
     const shown = parts.slice(0, Math.min(step + 1, 3)).join('') + (step >= 3 ? qHTML + fb : '');
     const idx = C.indexOf(c); const nx = C[idx + 1];
-    const ctl = step < 3 ? `<button class="btn btn-primary" data-act="tuNext" data-id="${c.id}">${['족집게 확인 ›', '함정 확인 ›', '확인 문항 풀이 ›'][step]}</button>` : ans == null ? '' : `<div class="row" style="gap:8px;flex-wrap:wrap">${nx ? `<a class="btn btn-primary" href="#high/tutor/${nx.id}">다음 개념 ›</a>` : ''}<button class="btn" data-act="tuRetry" data-id="${c.id}">재풀이</button><a class="btn btn-ghost" href="#high/tutor">목록</a></div>`;
+    const ctl = step < 3 ? `<button class="btn btn-primary" data-act="tuNext" data-id="${c.id}">${['핵심 확인 ›', '함정 확인 ›', '확인 문항 풀이 ›'][step]}</button>` : ans == null ? '' : `<div class="row" style="gap:8px;flex-wrap:wrap">${nx ? `<a class="btn btn-primary" href="#high/tutor/${nx.id}">다음 개념 ›</a>` : ''}<button class="btn" data-act="tuRetry" data-id="${c.id}">재풀이</button><a class="btn btn-ghost" href="#high/tutor">목록</a></div>`;
     return layout('high/tutor', `
-      <div class="page-head"><div><a class="xs muted" href="#high/tutor">← 1:1 개념 과외</a><h1>${s.ic} ${esc(c.t)}</h1><div class="sub">${s.n} ${c.hot ? '· 수능 빈출' : ''} · ${idx + 1}/${C.length}</div></div></div>
+      <div class="page-head"><div><a class="xs muted" href="#high/tutor">← 개념 집중 학습</a><h1>${s.ic} ${esc(c.t)}</h1><div class="sub">${s.n} ${c.hot ? '· 수능 빈출' : ''} · ${idx + 1}/${C.length}</div></div></div>
       <div class="card tu-chat" style="--sc:${s.c}">${shown}<div class="tu-ctl mt12">${ctl}</div></div>
       <div class="hi-consult-anchor"></div>`);
   }
@@ -265,7 +265,7 @@
     save(); MS().render();
   }
 
-  /* ---------- 대입 족집게 ---------- */
+  /* ---------- 대입 핵심 정보 ---------- */
   const NEWS = [
     ['의대 모집 확대', '2027학년도 의대 정원은 3,548명으로 490명 늘었고, 늘어난 인원은 비수도권 의대의 지역의사제 전형으로 뽑습니다. 지역 제한이 없는 일반전형 인원은 오히려 줄었습니다.', '보건복지부 보건의료정책심의위원회(2026.2) · 대학별 2027 모집요강'],
     ['현행 수능 체제 마지막 해', '2027학년도는 선택과목이 있는 현행 수능과 9등급 내신의 마지막 해입니다. 2028학년도부터 통합형 수능과 5등급 내신이 적용돼 재수 부담이 커지므로 N수생 지원이 늘 것으로 예상됩니다.', '교육부 2028 대입제도 개편안'],
@@ -322,7 +322,7 @@
     const J = h.jeong; const verdict = J.map(x => x.v || ''); const nUp = verdict.filter(v => v === 'up').length, nSafe = verdict.filter(v => v === 'safe').length, filled = verdict.filter(Boolean).length;
     const jWarn = filled < 3 ? '가·나·다군 입력 완료 → 배치 진단 산출' : !nSafe ? '⚠️ 안정 카드가 없습니다. 세 곳 모두 불합격 시 재수 또는 추가 모집뿐입니다. 한 군은 안정으로 배치합니다.' : nSafe === 3 ? '⚠️ 세 곳 모두 안정입니다. 점수 대비 하향 지원 손실이 큽니다. 한 군은 적정 이상으로 상향합니다.' : nUp === 3 ? '⚠️ 세 곳 모두 상향입니다. 최소 한 곳은 안정으로 배치하는 것이 원칙입니다.' : '✅ 상향·적정·안정이 배분된 균형 배치입니다. 군별 모집 인원과 전년도 추가 합격 규모를 확인합니다.';
     return layout('high/ipsi', `
-      <div class="page-head"><div><h1>대입 족집게</h1><div class="sub">${HA().examYear(kid)}학년도 기준 · 핵심 변화, 필수 규칙, 입시 상담 실무 도구 4종 무료 제공</div></div></div>
+      <div class="page-head"><div><h1>대입 핵심 정보</h1><div class="sub">${HA().examYear(kid)}학년도 기준 · 핵심 변화, 필수 규칙, 입시 상담 실무 도구 4종 무료 제공</div></div></div>
       ${window.ConsultApp && kid.grade === 12 ? ConsultApp.stageCard(kid) : ''}
       <div class="card mt12"><div class="card-head"><h2>📰 ${HA().examYear(kid) <= 2027 ? '2027학년도' : '이번 대입'} 핵심 변화</h2></div><div class="tu-news">${NEWS.map(([t, d, s]) => `<div class="tu-new"><b>${t}</b><p>${d}</p><small>출처: ${s}</small></div>`).join('')}</div></div>
       ${K && kid.grade === 12 ? `<div class="card mt12"><div class="card-head"><h2>⏱ 수능 직후 72시간 플랜</h2></div><ol class="steps">${[['수능 당일 밤', 'EBSi·평가원 정답으로 가채점. 영역별 원점수·예상 등급 기록'], ['다음 날', '가채점 등급으로 수시 대학별 최저 충족 여부 확인(아래 계산기). 미충족이 확실한 대학의 논술·면접은 정리'], ['이틀째', '수능 결과가 예상보다 좋으면 "수시 합격 시 정시 불가" 규칙을 고려해 수능 후 대학별고사 응시 여부 재판단'], ['사흘째', '정시 가능선을 대략 잡고, 남은 면접·논술 준비에 집중. 확정은 ' + (K.score ? K.score.slice(5).replace('-', '/') : '12월') + ' 성적표로']].map(([a, b]) => `<li><span><b>${a}</b> · ${b}</span></li>`).join('')}</ol></div>` : ''}
@@ -332,7 +332,7 @@
         <div class="tu-min-g">${gsel('kor', '국어')}${gsel('math', '수학')}${gsel('eng', '영어')}${gsel('t1', '탐구1')}${gsel('t2', '탐구2')}${gsel('his', '한국사')}</div>
         <div class="tu-min-r ${r.ok === true ? 'ok' : r.ok === false ? 'no' : ''}">${r.ok == null ? r.msg : `<b>${r.ok ? '충족' : '미충족'}</b> · ${r.best.map(a => `${a[0]} ${a[1]}`).join(' + ')} = ${r.sum} (기준 ${h.min.n}합 ${h.min.sum})${!r.hisOK ? ' · 한국사 기준 미달' : ''}${r.ok ? (r.margin >= 1 ? ` · 여유 ${r.margin}등급` : ' · 경계선, 한 영역만 흔들려도 미충족') : ` · ${-r.margin}등급 부족`}`}</div>
         <p class="xs muted mt8">대학별 필수 영역·탐구 계산 방식 상이 · 지원 대학 모집요강 최저 기준 재확인 필요</p></div>
-      <div class="card mt12"><div class="card-head"><h2>🎤 면접 족집게 · 예상 질문 생성</h2></div>
+      <div class="card mt12"><div class="card-head"><h2>🎤 면접 대비 · 예상 질문 생성</h2></div>
         <div class="form-grid"><div class="field"><label>면접 유형</label>${'<select class="input" data-act="tuIvType">' + [['doc', '서류 기반(학생부 확인)'], ['text', '제시문 기반'], ['mmi', '의약 계열 MMI']].map(([v, l]) => `<option value="${v}" ${iv.type === v ? 'selected' : ''}>${l}</option>`).join('') + '</select>'}</div><div class="field"><label>세특·활동 키워드 (쉼표로 구분)</label><input class="input" data-act="tuIvKw" maxlength="80" placeholder="직접 입력 또는 아래에서 선택" data-suggest="ivkw" data-chips-mode="append" data-chips="탐구 보고서|실험 설계|데이터 분석|독서 토론|동아리 프로젝트|진로 탐색" value="${esc(iv.kw)}"></div></div>
         <ol class="tu-ivq">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
         <div class="tu-frame"><b>1분 답변 구조</b> · 결론(10초) → 근거·경험(35초) → 배운 점과 학과 연결(15초). 어미는 "~했습니다"로 명확하게.</div>

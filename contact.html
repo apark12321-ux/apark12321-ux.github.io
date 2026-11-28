@@ -22,8 +22,26 @@ main{padding:28px 0 60px}h2{font-size:22px;font-weight:800;letter-spacing:-.03em
 footer{background:#2b2b2b;color:#aaa;font-size:13px;padding:30px 0 40px;line-height:1.8}footer a{color:#ddd;text-decoration:none;margin-right:14px}footer b{color:#fff;font-size:17px}
 @media(max-width:700px){h1{font-size:25px}nav{font-size:14px;gap:12px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://edupick-kr.vercel.app/"},{"@type":"ListItem","position":2,"name":"문의","item":"https://edupick-kr.vercel.app/contact"}]}</script><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="/assets/theme2.css"></head><body>
 <header><div class="in"><a class="lg" href="/">학부모<em>픽</em></a><nav><a href="/lecture">학년별 강의</a><a href="/faq">자주 묻는 질문</a><a href="/about">서비스 소개</a></nav></div></header>
-<div class="hero"><div class="in"><div class="bc"><a href="/">홈</a> › 문의</div><h1>문의</h1><p class="lead">학부모픽 서비스 이용, 콘텐츠 오류, 저작권, 광고 및 제휴 문의 안내입니다.</p></div></div><main><div class="in"><h2>문의 안내</h2><p>서비스 이용, 단원 자료 오류, 강의 영상 저작권, 광고 및 제휴 관련 문의를 받습니다. 저작권 관련 요청은 해당 영상 주소를 함께 보내면 확인 후 처리합니다.</p>
-<h2>연락처</h2><p>운영 상호 제니스앤코 · 대표 박예준</p></div></main>
+<div class="hero"><div class="in"><div class="bc"><a href="/">홈</a> › 문의</div><h1>문의</h1><p class="lead">학부모픽 서비스 이용, 콘텐츠 오류, 저작권, 광고 및 제휴 문의 안내입니다.</p></div></div><main><div class="in"><h2>문의 안내</h2><p>서비스 이용, 단원 자료 오류, 강의 영상 저작권, 개인정보 열람 · 삭제 요청, 광고 및 제휴 관련 문의를 받습니다. 접수 후 영업일 기준 1 ~ 2일 내 기재한 이메일로 회신합니다.</p>
+<h2>문의 접수</h2>
+<style>.cf{background:#fff;border-radius:10px;padding:20px;display:grid;gap:14px;max-width:640px}.cf label{display:grid;gap:6px;font-size:14.5px;font-weight:700;color:#23262e}.cf input[type=text],.cf input[type=email],.cf input[type=tel],.cf select,.cf textarea{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid #cfd4de;border-radius:8px;background:#fff;width:100%;box-sizing:border-box}.cf textarea{min-height:130px;resize:vertical}.cf .ag{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13.5px;line-height:1.6;color:#4a4f5a}.cf .ag input{margin-top:4px}.cf button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:#23294d;border:0;border-radius:8px;padding:13px;cursor:pointer}.cf button[disabled]{opacity:.6}.cfm{background:#e8eef5;border-radius:10px;padding:18px 20px;max-width:640px;font-weight:700}</style>
+<form class="cf" id="cf">
+<label>문의 분류<select name="cat" required><option value="">선택</option><option>서비스 이용</option><option>단원 자료 오류</option><option>강의 영상 저작권</option><option>개인정보 열람 · 삭제 요청</option><option>광고 · 제휴</option></select></label>
+<label>이름 또는 회사명<input type="text" name="company" required maxlength="100"></label>
+<label>회신 이메일<input type="email" name="email" required maxlength="120"></label>
+<label>연락처 (선택)<input type="tel" name="phone" maxlength="30"></label>
+<label>문의 내용<textarea name="message" required maxlength="2000" placeholder="저작권 요청은 해당 영상 주소와 채널명 기재"></textarea></label>
+<label class="ag"><input type="checkbox" required><span><b>개인정보 수집 · 이용 동의 (필수)</b><br>수집 항목: 이름 또는 회사명, 이메일, 연락처(선택), 문의 내용 · 이용 목적: 문의 확인과 회신 · 보유 기간: 처리 종료 후 6개월 이내 파기 · 동의 거부 시 접수 불가 · <a href="/privacy">개인정보처리방침</a></span></label>
+<button type="submit">문의 제출</button>
+</form>
+<h2>저작권 요청</h2><p>강의 영상의 게시 중단을 원하는 채널 운영자는 해당 영상 주소와 채널명을 함께 기재해 주십시오. 확인 후 지체 없이 목록에서 제외합니다.</p>
+<h2>운영 정보</h2><p>상호 제니스앤코 · 대표 박예준</p></div></main>
+<script>(function(){var f=document.getElementById('cf');if(!f)return;var U='https://bjttfgoinspddtpsqseb.supabase.co/rest/v1/mamssam_ad_leads',K='sb_publishable_ceuUWQU_ry1sb4Aw1pjuBQ_6AU2H5vv';
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button'),v=function(n){return String(f.elements[n].value||'').trim()};b.disabled=true;b.textContent='제출 중';
+var d={company:v('company'),contact:v('company'),email:v('email'),phone:v('phone'),slot:'',budget:'',message:'['+v('cat')+'] '+v('message'),device:''};
+fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;
+try{fetch('https://ntfy.sh/mamssam-ads-7f3k9q',{method:'POST',headers:{Title:encodeURIComponent('학부모픽 문의'),Priority:'high'},body:'새 문의 접수 · 분류: '+v('cat')}).catch(function(){})}catch(x){}
+var m=document.createElement('div');m.className='cfm';m.textContent='문의 접수 완료. 기재한 이메일로 회신 예정.';f.parentNode.replaceChild(m,f)}).catch(function(){b.disabled=false;b.textContent='문의 제출';var o=f.querySelector('.cfe');if(!o){o=document.createElement('p');o.className='cfe';o.style.cssText='margin:0;color:#b3261e;font-weight:700;font-size:14px';f.appendChild(o)}o.textContent='접수 실패. 잠시 후 다시 시도 필요.'})})})();</script>
 <footer><div class="in"><b>학부모픽</b><br><a href="/about">서비스 소개</a><a href="/lecture">학년별 강의</a><a href="/faq">자주 묻는 질문</a><a href="/terms">이용약관</a><a href="/privacy">개인정보처리방침</a><a href="/contact">문의</a><br>상호 제니스앤코 · 대표 박예준 · 강의 영상 저작권은 각 제공 채널에 있음</div></footer>
 <script>document.addEventListener('click',function(e){var b=e.target.closest('.yt');if(!b||b.querySelector('iframe'))return;b.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube.com/embed/'+b.dataset.v+'?autoplay=1&rel=0&playsinline=1" title="강의 재생" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')})</script>
 <script src="/assets/mnav.js" defer></script></body></html>

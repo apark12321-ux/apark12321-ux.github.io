@@ -61,7 +61,7 @@
       const e = (t.match(EMO) || [''])[0];
       el.innerHTML = svg(MAP[e] || MAP[e.replace(/️/g, '')] || 'dot');
     });
-    // 개념 과외 말풍선 얼굴 → 글자 표지
+    // 개념 학습 말풍선 얼굴 → 글자 표지
     root.querySelectorAll('.tu-av').forEach(el => { if (el.dataset.ci) return; el.dataset.ci = '1'; el.textContent = /🙋/.test(el.textContent) ? '나' : '탑'; });
   }
   function stripText(root) {

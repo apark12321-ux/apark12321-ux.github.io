@@ -47,7 +47,7 @@
       return best;
     });
   }
-  function sharePubs(kid) {
+  function sharePubs(kid) { return Promise.resolve(false);
     const s = kidSchool(kid); if (!s) return Promise.resolve(false);
     const pubs = kid.pubs || {}; const y = new Date().getFullYear();
     const rows = Object.entries(pubs).filter(([k, p]) => p && p !== '선택 안 함' && p !== '기타').map(([subj, pub]) => ({ school_code: s.code, school_name: s.name, grade: kid.grade, subj, pub, year: y, device: device() }));
