@@ -65,11 +65,11 @@ body button,body input,body select,body textarea{font-family:var(--bd)}
 .ft b{font-size:18.5px!important;font-weight:700!important}
 
 /* 카드 */
-.cd{border-radius:8px!important;box-shadow:none!important;border:1px solid #e1e3ea!important;border-top:4px solid #23294d!important;background:#fff!important}
+.cd{border-radius:10px!important;box-shadow:none!important;border:0!important;background:#e8eef5!important;transition:background .18s,color .18s,transform .18s,box-shadow .18s}.cd b{color:#23294d}
 .cd .lb{display:inline-block!important;width:fit-content!important;align-self:flex-start;background:#3d7ea6;color:#fff!important;border-radius:4px;padding:3px 9px;font-size:12px!important;font-weight:700}
 .cd b{font-weight:700!important}
 .cd .mr{color:#f0883a!important}
-.cd:hover{border-top-color:#f0883a!important}
+.cd:hover{background:#23294d!important;transform:translateY(-3px);box-shadow:0 14px 26px -14px rgba(35,41,77,.55)!important}.cd:hover b,.cd:hover p{color:#fff!important}.cd:hover .mr{color:#ffd9a8!important}.cd:hover .lb{background:#f0883a!important}
 .vgrid a,.vgrid .vc{border-radius:8px!important}
 
 /* 전체 강의 목록, 하단 */
@@ -89,8 +89,8 @@ body>.hero .lead{color:#d5d8e6!important;display:block;text-align:left}
 body>.hero .bc,body>.hero .bc a{color:#aeb4cf!important}
 body>.hero .btn{background:#f0883a!important;border-radius:8px!important}
 body>.hero~main h2{border-left:0!important;padding-left:0!important;display:table;padding-bottom:8px;border-bottom:2px solid #23262e}
-body>.hero~main .box{background:#fff!important;border:0!important;border-left:4px solid #3d7ea6!important;border-right:4px solid #3d7ea6!important;border-radius:0!important}
-body>.hero~main .card{border-radius:8px!important;border-top:3px solid #23294d!important}
+body>.hero~main .box{background:#e8eef5!important;border:0!important;border-radius:10px!important}
+body>.hero~main .card{border-radius:10px!important;border:0!important;background:#fff!important;transition:background .18s,transform .18s}body>.hero~main .card:hover{background:#23294d!important;box-shadow:none!important;transform:translateY(-2px)}body>.hero~main .card:hover b,body>.hero~main .card:hover span{color:#fff!important}body>.hero~main .card:hover small{color:#ffd9a8!important}
 body>.hero~main .card small{color:#3d7ea6!important}
 body>.hero~main .btn{border-radius:8px!important}
 .vids li{border-radius:8px!important;background:#fff}
