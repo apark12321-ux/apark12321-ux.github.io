@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /pick/book/
 Allow: /
 Disallow: /api/
 

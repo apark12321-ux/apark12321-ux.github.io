@@ -148,3 +148,6 @@ h2.macc.open{border-color:#3d7ea6!important;color:#3d7ea6!important}
 .hph{max-width:200px!important}
 .hgo{margin-top:14px}
 @media(max-width:760px){.hga{padding:10px 14px!important}.hga:not(.open) .hgh{margin-bottom:0!important}.hgo{margin-top:0}}
+
+/* 도서 요약 메뉴 비노출 */
+a[href^="/pick/book"]{display:none!important}
