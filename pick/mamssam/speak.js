@@ -1,4 +1,4 @@
-/* 학부모픽 — 영어 듣기(TTS) · 따라 말하기(발음 분석) · 말로 설명하기(녹음·분석) */
+/* 마이에듀픽 — 영어 듣기(TTS) · 따라 말하기(발음 분석) · 말로 설명하기(녹음·분석) */
 (function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const hasTTS = 'speechSynthesis' in window;

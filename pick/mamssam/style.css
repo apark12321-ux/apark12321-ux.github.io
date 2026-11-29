@@ -1069,7 +1069,7 @@ a.card:active,.unit-card:active,.road-row:active,.top-tab:active,.chip:active,.b
    초등: 둥글고 친근한 Jua 제목 + 부드러운 고운돋움 본문
    중등: 굵고 단단한 도현 제목(청소년 감성) + 프리텐다드 본문
    고등: 시험지·교과서 같은 명조(Noto Serif KR) 제목 + 프리텐다드 본문
-   로고(학부모픽)는 모든 교급에서 Jua로 고정 */
+   로고(마이에듀픽)는 모든 교급에서 Jua로 고정 */
 :root{--brand-font:'Jua',sans-serif}
 body.fl-e{--round:'Jua',sans-serif;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif}
 body.fl-m{--round:'Do Hyeon','Pretendard Variable',sans-serif}
@@ -1147,7 +1147,7 @@ body.fl-h .brand-name,body.fl-h .brand-mark,body.fl-m .brand-name,body.fl-m .bra
 #splash .s-ad:not(:empty){background:rgba(255,255,255,.95)}
 #splash .s-logo{bottom:calc(132px + env(safe-area-inset-bottom))}
 
-/* ===== 학부모픽: 공통 푸터 · 진단 · 과제표 ===== */
+/* ===== 마이에듀픽: 공통 푸터 · 진단 · 과제표 ===== */
 .site-foot{margin-top:40px;padding:24px 0 44px;border-top:1px solid var(--line,#e5e7eb);color:#9aa3b2;font-size:12.5px;display:grid;gap:6px}
 .site-foot a{color:#6b7280}
 .site-foot .maker-logo{display:block;margin:6px 0 2px}
@@ -1181,7 +1181,7 @@ body.fl-h .brand-name,body.fl-h .brand-mark,body.fl-m .brand-name,body.fl-m .bra
 .dg-tl small{color:var(--muted,#6b7280);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottomnav a,.bottomnav button{font-size:11px}
 
-/* ===== 학부모픽 홈: 단순·세로 스크롤 최소화 ===== */
+/* ===== 마이에듀픽 홈: 단순·세로 스크롤 최소화 ===== */
 .home-fold.card{padding:0}
 .home-fold .card-head{margin:0 0 6px}
 .home-top .dg-home{margin-top:0}

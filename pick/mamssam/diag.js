@@ -1,4 +1,4 @@
-/* 학부모픽 — 상위권 진단 · 상대 위치 추정 · 시험 역산 과제표 */
+/* 마이에듀픽 — 상위권 진단 · 상대 위치 추정 · 시험 역산 과제표 */
 (function () {
   const SB_URL = 'https://bjttfgoinspddtpsqseb.supabase.co/rest/v1/';
   const SB_KEY = 'sb_publishable_ceuUWQU_ry1sb4Aw1pjuBQ_6AU2H5vv';

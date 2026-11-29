@@ -1,4 +1,4 @@
-/* 학부모픽 — 글자 명도 대비 보강 (마지막에 적용) */
+/* 마이에듀픽 — 글자 명도 대비 보강 (마지막에 적용) */
 :root,body,body.fl-e,body.fl-m,body.fl-h{--muted:#4A5466;--ink2:#2E3646;--e-sub:#4A5466;--m-sub:#3F524B;--h-sub:#3C4760}
 body{color:#1f2329}
 .muted,.xs.muted,.small.muted,.page-head .sub,.card-head .more,.tile .t-label,.tile .t-val small,.empty,.day .d-w,.lp-tt .xs,.ad-t small,.dg-tl small,.sch-home-b,.sch-item small,.sch-pick small,.ev-d,.ev-dd,.dq-h .xs,.stat-strip,.fm-t small,.kp-t small,.ic-next,.ic-vis small,.ed-k span,.ed-k small{color:var(--muted)!important;opacity:1!important}

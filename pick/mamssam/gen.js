@@ -1,4 +1,4 @@
-/* 학부모픽 — 단원별 문제 자동 생성기 */
+/* 마이에듀픽 — 단원별 문제 자동 생성기 */
 (function () {
   const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];

@@ -1,4 +1,4 @@
-/* 학부모픽 — 상위권 성장 기록: 학습 캐릭터 · XP/레벨 · 배지 · 오늘의 목표 · 정답 효과 */
+/* 마이에듀픽 — 상위권 성장 기록: 학습 캐릭터 · XP/레벨 · 배지 · 오늘의 목표 · 정답 효과 */
 (function () {
   const MS = () => window.MS;
   const ready = () => { try { return MS() && MS().st().kids && MS().st().kids.length && MS().kid(); } catch (e) { return false; } };
@@ -205,7 +205,7 @@
       <div class="bd-grid">${BADGES.map(b => { const on = f.badges.includes(b[0]); return `<div class="bd ${on ? 'on' : ''}"><span class="bd-ic">${b[1]}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`; }).join('')}</div>
       <div class="modal-actions"><button class="btn btn-primary" data-act="closeModal">닫기</button></div>`);
   }
-  // 학습 알 카드(캐릭터·XP)는 학부모픽에서 뺐다. 정답 효과음·효과는 그대로 둔다
+  // 학습 알 카드(캐릭터·XP)는 마이에듀픽에서 뺐다. 정답 효과음·효과는 그대로 둔다
   const PET = false;
   function mount(a) {
     document.getElementById('funCard') && document.getElementById('funCard').remove();

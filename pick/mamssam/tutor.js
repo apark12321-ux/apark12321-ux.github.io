@@ -1,5 +1,5 @@
-/* 학부모픽 — 고등 개념 집중 학습 · 대입 핵심 정보 · 입시 전략 도구
-   모든 개념 정리·문항·해설은 학부모픽이 직접 작성한 학습 자료입니다(기출·교재 원문 미사용). */
+/* 마이에듀픽 — 고등 개념 집중 학습 · 대입 핵심 정보 · 입시 전략 도구
+   모든 개념 정리·문항·해설은 마이에듀픽이 직접 작성한 학습 자료입니다(기출·교재 원문 미사용). */
 (function () {
   'use strict';
   const MS = () => window.MS;
@@ -232,7 +232,7 @@
         <p class="xs muted mt8">오늘의 개념: 최근 모의고사 최저 등급 과목 우선 · 오답 개념은 3일 후 복습 일정 플래너 자동 등록</p></div>
       <div class="chips scroll-x hi-sub mt12"><button class="chip ${open === 'all' ? 'on' : ''}" data-act="tuS" data-k="all">전체 ${doneN()}/${C.length}</button>${SUBJ.map(s => `<button class="chip ${open === s.k ? 'on' : ''}" data-act="tuS" data-k="${s.k}" style="--sc:${s.c}">${s.ic} ${s.n} <span class="xs">${doneN(s.k)}/${C.filter(c => c.s === s.k).length}</span></button>`).join('')}</div>
       <div class="list tu-list">${rows.map(c => { const r = h.tutor[c.id]; return `<a class="li" href="#high/tutor/${c.id}" style="color:inherit" ${c.id === nxId ? 'data-next="1"' : ''}><div class="li-ico" style="background:${S(c.s).c}1a">${r && r.ok ? '✅' : r ? '🔁' : S(c.s).ic}</div><div class="li-main"><div class="li-t">${esc(c.t)} ${c.hot ? '<span class="tu-hot">빈출</span>' : ''}</div><div class="li-s">${S(c.s).n} · ${r && r.ok ? '완료 ' + r.date.slice(5).replace('-', '/') : r ? '재풀이' : '3분 학습'}</div></div><span class="muted">›</span></a>`; }).join('')}</div>
-      <p class="xs muted mt12">개념 정리·문항·해설은 학부모픽이 직접 작성한 학습 자료입니다. 심화 강의는 <a href="https://www.ebsi.co.kr" target="_blank" rel="noopener">EBSi 무료 강의</a>, 질문은 EBSi "선생님께 묻기"를 이용합니다.</p>`);
+      <p class="xs muted mt12">개념 정리·문항·해설은 마이에듀픽이 직접 작성한 학습 자료입니다. 심화 강의는 <a href="https://www.ebsi.co.kr" target="_blank" rel="noopener">EBSi 무료 강의</a>, 질문은 EBSi "선생님께 묻기"를 이용합니다.</p>`);
   }
 
   /* ---------- 화면: 학습 한 차시(대화형) ---------- */
@@ -344,7 +344,7 @@
       <div class="hi-consult-anchor"></div>
       ${NOTES.map(G => `<div class="card mt12"><div class="card-head"><h2>📌 ${G.g}</h2></div><ul class="tu-notes">${G.it.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}
       <div class="card mt12"><div class="card-head"><h2>공식 확인처</h2></div><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-sm" href="https://www.adiga.kr" target="_blank" rel="noopener">어디가 ↗</a><a class="btn btn-sm" href="https://www.kcue.or.kr" target="_blank" rel="noopener">대교협 ↗</a><a class="btn btn-sm" href="https://www.suneung.re.kr" target="_blank" rel="noopener">평가원 수능 ↗</a><a class="btn btn-sm" href="#high/consult">맞춤 컨설팅 리포트 ›</a></div>
-        <p class="xs muted mt8">학부모픽이 공공 발표를 바탕으로 정리한 일반 정보입니다. 대학별 세부 기준은 각 대학 모집요강이 우선하며, 학부모픽은 합격을 보장하지 않습니다.</p></div>`);
+        <p class="xs muted mt8">마이에듀픽이 공공 발표를 바탕으로 정리한 일반 정보입니다. 대학별 세부 기준은 각 대학 모집요강이 우선하며, 마이에듀픽은 합격을 보장하지 않습니다.</p></div>`);
   }
 
   function page(a) {
