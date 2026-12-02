@@ -7,7 +7,7 @@ body button,body input,body select,body textarea{font-family:var(--bd)}
 .nlg,.lg,#ppbar .pl,.cv h2,.lead h3,.hsl h2,.hero h1,.ttl h1,.smhd h2,.smhd h3,body>.hero~main h2,.hgh b,#ppfoot b{font-family:var(--hd)!important;font-weight:400!important;letter-spacing:-.01em!important}
 
 /* 상단 */
-.nlg,.lg,#ppbar .pl{color:#23294d!important}
+.nlg,.lg:not(.btn),#ppbar .pl{color:#23294d!important}
 .nlg em,.lg em,#ppbar .pl em{color:#f0883a!important}
 .nh,body>header{border-bottom:3px solid #23294d!important}
 .nsr input{border:2px solid #23294d!important;border-radius:8px!important;background:#fff!important}
@@ -180,3 +180,6 @@ a[href^="/pick/book"]{display:none!important}
 .idt i{font-size:12.5px;padding-top:8px}
 #home .hqm{display:none!important}
 }
+
+/* 연결 서비스 화면 버튼 묶음 배경 제거 */
+body .cta:has(>.btn):not(#_a):not(#_b){background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding:0!important}
